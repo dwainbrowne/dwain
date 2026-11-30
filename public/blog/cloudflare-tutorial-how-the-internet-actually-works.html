@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>How the Internet Actually Works, in Plain English | Dwain Browne</title>
+    <meta name="description" content="In a November 2025 video, Dwain Browne explained how the internet works for founders: files on computers, ISPs, IP addresses and DNS, in plain English.">
+    <meta property="article:published_time" content="2025-11-14T05:14:00-05:00">
+    <meta property="article:modified_time" content="2026-11-30">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,500,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css?v=20260529-9">
+    <link rel="stylesheet" type="text/css" href="../assets/css/additions.css">
+    <link rel="canonical" href="https://dwain.me/blog/cloudflare-tutorial-how-the-internet-actually-works">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <meta name="author" content="Dwain Browne">
+    <meta property="og:site_name" content="Dwain Browne">
+    <meta property="og:title" content="How the Internet Actually Works, in Plain English | Dwain Browne">
+    <meta property="og:description" content="In a November 2025 video, Dwain Browne explained how the internet works for founders: files on computers, ISPs, IP addresses and DNS, in plain English.">
+    <meta property="og:url" content="https://dwain.me/blog/cloudflare-tutorial-how-the-internet-actually-works">
+    <meta property="og:image" content="https://dwain.me/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwain Browne, founder and CEO of SnapSuite and LeadScore AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dwainbrowne">
+    <meta name="twitter:title" content="How the Internet Actually Works, in Plain English | Dwain Browne">
+    <meta name="twitter:description" content="In a November 2025 video, Dwain Browne explained how the internet works for founders: files on computers, ISPs, IP addresses and DNS, in plain English.">
+    <meta name="twitter:image" content="https://dwain.me/assets/images/og-image.png">
+    <script>
+(function () {
+  try {
+    var ss = window.sessionStorage, ls = window.localStorage, q = new URLSearchParams(location.search);
+    var r = document.referrer || "", external = r && r.indexOf(location.host) < 0;
+    var tags = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "ref", "gclid", "fbclid", "ttclid"].forEach(function (k) {
+      var v = q.get(k); if (v) tags[k] = v.slice(0, 100);
+    });
+    var visit = JSON.stringify({ landing: (location.pathname + location.search).slice(0, 200), referrer: external ? r.slice(0, 300) : "", tags: tags, at: new Date().toISOString() });
+    if (!ss.getItem("dm-visit")) ss.setItem("dm-visit", visit);
+    if (!ls.getItem("dm-first")) ls.setItem("dm-first", visit);
+    var pages = JSON.parse(ss.getItem("dm-pages") || "[]");
+    if (pages[pages.length - 1] !== location.pathname) { pages.push(location.pathname); ss.setItem("dm-pages", JSON.stringify(pages.slice(-15))); }
+  } catch (e) {}
+})();
+</script>
+    <script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ss = window.sessionStorage;
+    if (q.get("full") === "1") { ss.setItem("dm-full", "1"); return; }
+    if (ss.getItem("dm-full")) return;
+    var ua = navigator.userAgent || "", ref = (document.referrer || "").toLowerCase();
+    if (ref.indexOf(location.host) > -1) return;
+    var phone = /iPhone|iPod|Android.*Mobile|Mobile Safari|musical_ly|BytedanceWebview|Instagram/i.test(ua) || (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600);
+    if (!phone) return;
+    var tag = (q.get("src") || q.get("ref") || q.get("utm_source") || "").toLowerCase();
+    var from = /tiktok|^tt$/.test(tag) || /musical_ly|bytedance|tiktok/i.test(ua) || /tiktok\.com/.test(ref) ? "tiktok"
+      : /instagram|^ig$/.test(tag) || /Instagram/.test(ua) || /instagram\.com/.test(ref) ? "instagram"
+      : /youtube|shorts|^yt$/.test(tag) || /youtube\.com|youtu\.be|android\.youtube/.test(ref) ? "youtube" : "";
+    if (!from) return;
+    ss.setItem("dm-social", from);
+    var home = /^\/(index(\.html)?)?$/.test(location.pathname);
+    if (home && !ss.getItem("dm-routed")) { ss.setItem("dm-routed", "1"); location.replace("/links?src=" + from); return; }
+    document.documentElement.setAttribute("data-dm-social", from);
+  } catch (e) {}
+})();
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://dwain.me/blog/cloudflare-tutorial-how-the-internet-actually-works#article",
+  "mainEntityOfPage": "https://dwain.me/blog/cloudflare-tutorial-how-the-internet-actually-works",
+  "headline": "The whole internet is files sitting on someone else&#x27;s computer, connected by a wire.",
+  "description": "In a November 2025 video, Dwain Browne explained how the internet works for founders: files on computers, ISPs, IP addresses and DNS, in plain English.",
+  "image": "https://dwain.me/assets/images/og-image.png",
+  "datePublished": "2025-11-14T05:14:00-05:00",
+  "dateModified": "2026-11-30",
+  "articleSection": "Architecture",
+  "keywords": "Operational efficiency",
+  "inLanguage": "en-CA",
+  "author": {
+    "@type": "Person",
+    "@id": "https://dwain.me/#person",
+    "name": "Dwain Browne",
+    "url": "https://dwain.me/about"
+  },
+  "publisher": {
+    "@id": "https://dwain.me/#person"
+  },
+  "isPartOf": {
+    "@id": "https://dwain.me/#website"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "Cloudflare Tutorial: How the Internet Actually Works: Vibe Coding Foundations 101: Part 1",
+    "description": "In a November 2025 video, Dwain Browne explained how the internet works for founders: files on computers, ISPs, IP addresses and DNS, in plain English.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/cGu5cu2RQv4/hqdefault.jpg",
+    "uploadDate": "2025-11-14T05:14:00-05:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/cGu5cu2RQv4",
+    "contentUrl": "https://www.youtube.com/watch?v=cGu5cu2RQv4"
+  }
+}
+    </script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="site-page" data-clarity-mask="True">
+  <nav class="page-nav dm-header" aria-label="Primary navigation">
+    <a class="brand-link" href="/"><img src="../assets/images/logo.png" alt="">Dwain Browne</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="screen-reader-text">Menu</span>
+    </button>
+    <div class="page-nav-links" id="primary-menu">
+      <a href="/about">About</a>
+      <a href="/companies">Companies</a>
+      <a href="../consultation/">Consult</a>
+      <a href="/community">Community</a>
+      <a href="/links">Courses</a>
+      <a href="/speaking">Speaking</a>
+      <a href="/live">Videos</a>
+      <a href="/blog">Blog</a>
+      <a href="/connect">Connect</a>
+      <a class="dm-menu-cta" href="/connect#contact">Get in touch</a>
+    </div>
+    <a class="db-button primary dm-header-cta" href="/connect#contact">Get in touch</a>
+  </nav>
+
+  <main class="page-shell article-layout">
+    <article class="article-body">
+      <p class="article-meta">Architecture &middot; <time datetime="2025-11-14">November 14, 2025</time></p>
+      <h1>The whole internet is files sitting on someone else&#x27;s computer, connected by a wire.</h1>
+      <p>I made this video in November 2025 as Part 1 of my Vibe Coding Foundations 101 series. It&#x27;s for non-technical founders and builders who want to vibe code on <a href="https://www.cloudflare.com">Cloudflare</a>, though the ideas work with any provider. If you&#x27;re a developer, this one isn&#x27;t for you. If you&#x27;ve only ever used the internet and never built anything on it, start here.</p>
+      <h2>The business case</h2>
+      <p>You don&#x27;t need to code to build on the internet anymore, but you do need to know what you&#x27;re building on. When I looked, I couldn&#x27;t find anything online that takes you from knowing nothing about code to a scalable app, so I started making it myself. My goal is to help a million people vibe code production-grade apps, and that starts with a picture of how the internet works.</p>
+      <p>A warning before we start. I&#x27;m oversimplifying a lot of details on purpose. The point is a mental model you can build on, not a networking course.</p>
+      <h2>Files on your computer</h2>
+      <p>You have a computer somewhere. A laptop, a desktop, it doesn&#x27;t matter. On it you have files: a document, a slide deck, a video. Those are local files. Nothing new there.</p>
+      <p>Now add a network cable. With a cable between two computers, you can open files on the other one. You can read their document, open their presentation or play their video.</p>
+      <p>That wire can be short. Two computers in the same building, joined by a cable, can share files. The wire can also run to another building, and the idea doesn&#x27;t change. As long as a wire connects the two machines, you can, in theory, reach the files on the other side.</p>
+      <p>There are passwords and security on top of all this, and they matter. I&#x27;m leaving them out for now. The only thing to take away is that one computer can reach files on another computer if they&#x27;re connected.</p>
+      <h2>The internet is the same idea</h2>
+      <p>The internet is exactly that, only farther away.</p>
+      <p>Your computer connects to your ISP, your internet service provider. Your ISP makes the connection to some other computer in the world. In my examples, that other computer belongs to Cloudflare. The only difference from the two computers in one building is the distance.</p>
+      <p>Cloudflare might have computers in the US, in Europe or in Africa. The distance doesn&#x27;t change anything, because a cable still connects your machine to theirs. If you want to see where Cloudflare runs, its <a href="https://www.cloudflare.com/network/">network page</a> lists the cities.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0;border-radius:12px"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/cGu5cu2RQv4" title="Cloudflare Tutorial - How the Internet Actually Works - Vibe Coding Foundations 101 - Part 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p><strong>Jump to</strong></p>
+      <ul>
+      <li><a href="https://www.youtube.com/watch?v=cGu5cu2RQv4&amp;t=0s">0:00 How the internet works, and who this series is for</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cGu5cu2RQv4&amp;t=79s">1:19 Files on your computer and on someone else's</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cGu5cu2RQv4&amp;t=185s">3:05 The internet is the same idea, just farther away</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cGu5cu2RQv4&amp;t=309s">5:09 IP addresses: a phone number for each computer</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cGu5cu2RQv4&amp;t=341s">5:41 DNS: the table every provider shares</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cGu5cu2RQv4&amp;t=375s">6:15 How your computer finds a domain it's never seen</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cGu5cu2RQv4&amp;t=424s">7:04 It all happens in milliseconds</a></li>
+      </ul>
+      <p>I draw the whole thing on a whiteboard in the full video on my channel: <a href="https://www.youtube.com/watch?v=cGu5cu2RQv4">How the internet actually works on YouTube</a>.</p>
+      <h2>What deploying a page means</h2>
+      <p>A web page is another file. When you build one and deploy it, you&#x27;re putting that file on someone else&#x27;s computer and paying to keep it there. That&#x27;s what hosting is. Strip away the jargon and the whole internet is files sitting somewhere else, on computers you can reach through a wire.</p>
+      <h2>Why not use your own laptop</h2>
+      <p>You might wonder why you can&#x27;t keep the file on your own computer and serve it from there. As of the Nov 2025 video, simplified: most home internet plans aren&#x27;t set up for it, and in the video I put it bluntly as "your ISP blocks you."</p>
+      <p>The second reason is addresses. Every computer on the internet has an IP address, short for internet protocol. In the video I used made-up numbers, 123 for your computer and 4567 for the other one, to keep it simple. Think of an IP address as a phone number for a computer. It&#x27;s how one machine finds another.</p>
+      <h2>DNS, the shared address book</h2>
+      <p>Your ISP keeps a kind of table that knows where to find computers. There are ISPs all over the world, and they share that information with each other. In my simplified version, that shared table is called DNS.</p>
+      <p>The real thing is more involved. DNS is a system of many servers that answer lookups and hand off to each other, not one big table. As of the Nov 2025 video, simplified, the table picture is close enough to understand what happens when you type a web address.</p>
+      <p>Your computer can&#x27;t hold every address in the world. That list would be huge. So it has to ask.</p>
+      <h2>Finding a domain it&#x27;s never seen</h2>
+      <p>Say you type in dwain.me for the first time. Your computer checks its own local table first and finds nothing. So it asks its DNS provider, the gateway at your ISP. The ISP checks its table. If it doesn&#x27;t know the name either, the question gets passed along to other servers until one of them knows the answer. In my example, the trail ends at my domain registrar, which points your computer to the right machine.</p>
+      <p>One computer checks another, which checks another. The difference from you calling around is speed. In the video I guessed the whole chain might take less than about 50 milliseconds, close to the speed of light. Treat that number as my rough guess, not a measurement.</p>
+      <h2>That&#x27;s the whole internet</h2>
+      <p>Files on computers, connected by wires. Your ISP gets you onto the wire. An IP address tells machines apart. DNS turns a name like dwain.me into the right address. Once you have that picture, the rest of the series builds on it, starting with how a request flows from your browser to a server in Part 2.</p>
+      <p>Disclosure: in April 2026 I said Cloudflare gave me a $25,000 credit as sponsorship. No affiliate links.</p>
+      <p>If you want to keep going, <a href="https://dwain.me/free-course?src=blog">take my free Cloudflare course</a>. And if you&#x27;re deciding whether Cloudflare is right for you, read <a href="https://dwain.me/blog/cloudflare-for-non-technical-founders">Cloudflare for non-technical founders</a>.</p>
+      <section id="author-blurb">
+        <h2>About Dwain</h2>
+        <div class="dm-f-teacher">
+          <img src="../assets/images/profile/dwain-headshot.jpg" alt="Dwain Browne" width="96" height="96" loading="lazy">
+          <div>
+            <p>I'm Dwain Browne, Founder of LeadScore AI and SnapSuite. I'm a Toronto-based software architect with 25+ years across software, sales, operations and entrepreneurship. SnapSuite helps contractors and trades teams get paid faster, and LeadScore AI shows you which leads deserve your next call. I also run Vibe Code to Profit, a community helping people build software with AI.</p>
+            <p><a href="https://www.youtube.com/@dwainbrowne">YouTube</a> &middot; <a href="https://www.linkedin.com/in/dwainbrowne">LinkedIn</a> &middot; <a href="https://calendly.com/snapsuite/60min">Book a call</a></p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+    <aside class="article-sidebar">
+      <h2>More from Dwain</h2>
+      <a href="https://dwain.me/free-course?src=blog">Take the free Cloudflare course</a>
+      <a href="/live">Watch live builds</a>
+      <a href="/community">Join Vibe Code to Profit</a>
+    </aside>
+  </main>
+
+  <footer class="page-shell page-footer dm-footer">
+    <div class="dm-footer-top">
+      <div class="dm-footer-about">
+        <a class="dm-footer-brand" href="/"><img src="/assets/images/logo.png" alt="">Dwain Browne</a>
+        <p>Founder and CEO of SnapSuite and LeadScore AI. Toronto, Canada.</p>
+      </div>
+      <div class="dm-footer-social" role="group" aria-label="Social media">
+        <a href="https://www.youtube.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainbrowne)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainbrowne</span></span></a>
+        <a href="https://www.youtube.com/@dwainunfinished" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainunfinished)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainunfinished</span></span></a>
+        <a href="https://www.tiktok.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwainbrowne)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwainbrowne</span></span></a>
+        <a href="https://www.tiktok.com/@dwain.me" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwain.me)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwain.me</span></span></a>
+        <a href="https://instagram.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on Instagram (@dwainbrowne)"><img width="24" height="24" src="/assets/images/instagram.png" alt=""><span class="dm-footer-social-label">Instagram <span>@dwainbrowne</span></span></a>
+        <a href="https://twitter.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on X (@dwainbrowne)"><img width="24" height="24" src="/assets/images/twitter.png" alt=""><span class="dm-footer-social-label">X <span>@dwainbrowne</span></span></a>
+        <a href="https://www.linkedin.com/in/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on LinkedIn (@dwainbrowne)"><img width="24" height="24" src="/assets/images/linkedIn.png" alt=""><span class="dm-footer-social-label">LinkedIn <span>@dwainbrowne</span></span></a>
+        <a href="https://www.pinterest.ca/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on Pinterest (@dwainbrowne)"><img width="24" height="24" src="/assets/images/pinterest.png" alt=""><span class="dm-footer-social-label">Pinterest <span>@dwainbrowne</span></span></a>
+      </div>
+    </div>
+    <nav class="dm-footer-cols" aria-label="Footer">
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Explore</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/live">Videos</a></li>
+          <li><a href="/speaking">Speaking</a></li>
+          <li><a href="/press-kit">Press Kit</a></li>
+          <li><a href="/one-sheet">One Sheet</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Companies</p>
+        <ul>
+          <li><a href="/companies">All companies</a></li>
+          <li><a href="/snapsuite">SnapSuite</a></li>
+          <li><a href="/leadscore">LeadScore</a></li>
+          <li><a href="/affordly">Affordly</a></li>
+          <li><a href="/vibe-code-to-profit">VibeCode 2 Profit</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Learn</p>
+        <ul>
+          <li><a href="/links">Start an AI business</a></li>
+          <li><a href="/free-course">Free course</a></li>
+          <li><a href="/free-community">Free community</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/weekly-live">Weekly live</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Work with Dwain</p>
+        <ul>
+          <li><a href="/consultation/">Consult</a></li>
+          <li><a href="/strategy-call">Strategy call</a></li>
+          <li><a href="/connect">Connect</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group dm-footer-group-wide">
+        <p class="dm-footer-heading">Blog</p>
+        <ul>
+          <li><a href="/blog/cloudflare-tutorial-how-the-internet-actually-works">The whole internet is files sitting on someone else&#x27;s computer, connected by a wire</a></li>
+          <li><a href="/blog/rewriting-my-startup-200-000-lines-of-code-in-30-days-part-2">I cut my startup&#x27;s back end down to four APIs so a new developer could get productive</a></li>
+          <li><a href="/blog/t3-code-first-impressions">I moved my coding agents into T3 Code because I lost track of my threads</a></li>
+          <li><a href="/blog/fable-5-here-now-beginners-need">Fable 5 fixed problems other models couldn&#x27;t, and I still review what it ships</a></li>
+          <li><a href="/blog/harder-than-you-think-keep-pushing">I once priced a car at three websites, and I never got there</a></li>
+          <li><a href="/blog">All posts</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="dm-footer-legal">&copy; Copyright 2026 <span>Dwain Browne</span>. All rights reserved.</p>
+  </footer>
+<div class="page-shell"><p><a href="/privacy">Privacy</a> · <button class="db-button" type="button" data-dm-cookie-choices>Cookie choices</button></p></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/site.js"></script>
+<script id="dm-analytics-config" type="application/json">{"providers":{"ga4":"G-SN2LKLC5TK","clarity":"zfniq3jdna"},"page":"/blog/cloudflare-tutorial-how-the-internet-actually-works","paths":["/","/about","/companies","/snapsuite","/leadscore","/affordly","/speaking","/live","/blog","/blog/vibe-coding-engineering-judgment","/blog/lead-scoring-prioritization","/blog/smallest-system-that-proves-the-point","/blog/read-ai-vs-fireflies-vs-otter","/blog/spec-kit-large-projects","/blog/spec-kit-alternative-large-codebase","/blog/github-copilot-cli-first-look","/blog/prove-the-ai-roi","/blog/cloudflare-30k-saas","/blog/secure-vibe-coded-app-cloudflare","/blog/build-second-brain-codebase","/blog/turning-meeting-transcripts-into-action-items","/blog/building-a-business-on-cloudflare","/blog/2026-entrepreneur-ai-coding-stack","/blog/non-u-s-entrepreneurs-can-start","/blog/5-levels-vibe-coding","/blog/vibe-coding-cloudflare-build-meeting-manager","/blog/lead-scoring-for-builders","/blog/cloudflare-for-non-technical-founders","/blog/antigua-caribbean-need-for-ai","/blog/vibe-coding-guide-beginner-pro","/blog/cloudflare-outage-validate-your-data","/blog/how-to-survive-an-aws-outage-with-cloudflare","/blog/how-startup-funding-works","/blog/how-to-automate-your-meeting-notes-from-read-ai-to-notion-part-1","/blog/vibe-coding-production-apps","/blog/200-000-lines-of-code-in-just-30-days-part-1","/blog/how-i-became-an-entrepreneur-my-story","/blog/what-is-the-internet-teach-my-mom","/blog/what-is-a-browser-teach-my-mom","/blog/how-do-i-search-the-internet-teach-my-mom","/blog/what-can-i-do-on-the-internet-teach-my-mom","/blog/what-is-an-email-teach-my-mom","/blog/how-to-access-my-email-teach-my-mom","/blog/why-do-i-have-to-login","/blog/women-leaders-toastmaster-international-contest","/blog/harder-than-you-think-keep-pushing","/blog/fable-5-here-now-beginners-need","/blog/t3-code-first-impressions","/blog/rewriting-my-startup-200-000-lines-of-code-in-30-days-part-2","/blog/cloudflare-tutorial-how-the-internet-actually-works","/community","/vibe-code-to-profit","/connect","/speaking-trade-operations","/speaking-sales","/speaking-ai-operations","/speaking-vibe-code-to-profit","/press-kit","/one-sheet","/lives","/404.html","/consultation/","/privacy","/links","/free-community","/free-course","/solo-entrepreneur","/scaling-entrepreneur","/strategy-call","/weekly-live"],"anchors":["primary-menu","author-blurb"],"videos":[]}</script>
+    <script src="/assets/js/analytics.js"></script>
+</body>
+</html>
