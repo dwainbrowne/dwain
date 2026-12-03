@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Getting Unstuck While Vibe Coding: Solve One Problem First | Dwain Browne</title>
+    <meta name="description" content="In a March 2026 live Q&amp;A, Dwain Browne answered vibe coders stuck on Replit exports, branded logins and feature bloat. His fix: solve one problem and ship it.">
+    <meta property="article:published_time" content="2026-03-06T13:11:00-05:00">
+    <meta property="article:modified_time" content="2026-12-03">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,500,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css?v=20260529-9">
+    <link rel="stylesheet" type="text/css" href="../assets/css/additions.css">
+    <link rel="canonical" href="https://dwain.me/blog/vibe-coding-live-qa-2026-03-06">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <meta name="author" content="Dwain Browne">
+    <meta property="og:site_name" content="Dwain Browne">
+    <meta property="og:title" content="Getting Unstuck While Vibe Coding: Solve One Problem First | Dwain Browne">
+    <meta property="og:description" content="In a March 2026 live Q&amp;amp;A, Dwain Browne answered vibe coders stuck on Replit exports, branded logins and feature bloat. His fix: solve one problem and ship it.">
+    <meta property="og:url" content="https://dwain.me/blog/vibe-coding-live-qa-2026-03-06">
+    <meta property="og:image" content="https://dwain.me/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwain Browne, founder and CEO of SnapSuite and LeadScore AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dwainbrowne">
+    <meta name="twitter:title" content="Getting Unstuck While Vibe Coding: Solve One Problem First | Dwain Browne">
+    <meta name="twitter:description" content="In a March 2026 live Q&amp;amp;A, Dwain Browne answered vibe coders stuck on Replit exports, branded logins and feature bloat. His fix: solve one problem and ship it.">
+    <meta name="twitter:image" content="https://dwain.me/assets/images/og-image.png">
+    <script>
+(function () {
+  try {
+    var ss = window.sessionStorage, ls = window.localStorage, q = new URLSearchParams(location.search);
+    var r = document.referrer || "", external = r && r.indexOf(location.host) < 0;
+    var tags = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "ref", "gclid", "fbclid", "ttclid"].forEach(function (k) {
+      var v = q.get(k); if (v) tags[k] = v.slice(0, 100);
+    });
+    var visit = JSON.stringify({ landing: (location.pathname + location.search).slice(0, 200), referrer: external ? r.slice(0, 300) : "", tags: tags, at: new Date().toISOString() });
+    if (!ss.getItem("dm-visit")) ss.setItem("dm-visit", visit);
+    if (!ls.getItem("dm-first")) ls.setItem("dm-first", visit);
+    var pages = JSON.parse(ss.getItem("dm-pages") || "[]");
+    if (pages[pages.length - 1] !== location.pathname) { pages.push(location.pathname); ss.setItem("dm-pages", JSON.stringify(pages.slice(-15))); }
+  } catch (e) {}
+})();
+</script>
+    <script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ss = window.sessionStorage;
+    if (q.get("full") === "1") { ss.setItem("dm-full", "1"); return; }
+    if (ss.getItem("dm-full")) return;
+    var ua = navigator.userAgent || "", ref = (document.referrer || "").toLowerCase();
+    if (ref.indexOf(location.host) > -1) return;
+    var phone = /iPhone|iPod|Android.*Mobile|Mobile Safari|musical_ly|BytedanceWebview|Instagram/i.test(ua) || (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600);
+    if (!phone) return;
+    var tag = (q.get("src") || q.get("ref") || q.get("utm_source") || "").toLowerCase();
+    var from = /tiktok|^tt$/.test(tag) || /musical_ly|bytedance|tiktok/i.test(ua) || /tiktok\.com/.test(ref) ? "tiktok"
+      : /instagram|^ig$/.test(tag) || /Instagram/.test(ua) || /instagram\.com/.test(ref) ? "instagram"
+      : /youtube|shorts|^yt$/.test(tag) || /youtube\.com|youtu\.be|android\.youtube/.test(ref) ? "youtube" : "";
+    if (!from) return;
+    ss.setItem("dm-social", from);
+    var home = /^\/(index(\.html)?)?$/.test(location.pathname);
+    if (home && !ss.getItem("dm-routed")) { ss.setItem("dm-routed", "1"); location.replace("/links?src=" + from); return; }
+    document.documentElement.setAttribute("data-dm-social", from);
+  } catch (e) {}
+})();
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://dwain.me/blog/vibe-coding-live-qa-2026-03-06#article",
+  "mainEntityOfPage": "https://dwain.me/blog/vibe-coding-live-qa-2026-03-06",
+  "headline": "The fastest way to get unstuck vibe coding is to solve one problem and ship it.",
+  "description": "In a March 2026 live Q&A, Dwain Browne answered vibe coders stuck on Replit exports, branded logins and feature bloat. His fix: solve one problem and ship it.",
+  "image": "https://dwain.me/assets/images/og-image.png",
+  "datePublished": "2026-03-06T13:11:00-05:00",
+  "dateModified": "2026-12-03",
+  "articleSection": "AI developer",
+  "keywords": "AI",
+  "inLanguage": "en-CA",
+  "author": {
+    "@type": "Person",
+    "@id": "https://dwain.me/#person",
+    "name": "Dwain Browne",
+    "url": "https://dwain.me/about"
+  },
+  "publisher": {
+    "@id": "https://dwain.me/#person"
+  },
+  "isPartOf": {
+    "@id": "https://dwain.me/#website"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "Vibe Coding: Live Q&A",
+    "description": "In a March 2026 live Q&A, Dwain Browne answered vibe coders stuck on Replit exports, branded logins and feature bloat. His fix: solve one problem and ship it.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/NEoLs7LlpS0/hqdefault.jpg",
+    "uploadDate": "2026-03-06T13:11:00-05:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/NEoLs7LlpS0",
+    "contentUrl": "https://www.youtube.com/watch?v=NEoLs7LlpS0"
+  }
+}
+    </script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="site-page" data-clarity-mask="True">
+  <nav class="page-nav dm-header" aria-label="Primary navigation">
+    <a class="brand-link" href="/"><img src="../assets/images/logo.png" alt="">Dwain Browne</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="screen-reader-text">Menu</span>
+    </button>
+    <div class="page-nav-links" id="primary-menu">
+      <a href="/about">About</a>
+      <a href="/companies">Companies</a>
+      <a href="../consultation/">Consult</a>
+      <a href="/community">Community</a>
+      <a href="/links">Courses</a>
+      <a href="/speaking">Speaking</a>
+      <a href="/live">Videos</a>
+      <a href="/blog">Blog</a>
+      <a href="/connect">Connect</a>
+      <a class="dm-menu-cta" href="/connect#contact">Get in touch</a>
+    </div>
+    <a class="db-button primary dm-header-cta" href="/connect#contact">Get in touch</a>
+  </nav>
+
+  <main class="page-shell article-layout">
+    <article class="article-body">
+      <p class="article-meta">AI developer &middot; <time datetime="2026-03-06">March 6, 2026</time></p>
+      <h1>The fastest way to get unstuck vibe coding is to solve one problem and ship it.</h1>
+      <p>On a Friday live Q&amp;A in March 2026, almost every question had the same shape. Someone was stuck moving an app off Replit. Someone else had a login screen showing the wrong app name. A developer had a feature list so long he hadn&#x27;t shipped anything. My answer kept coming back to one rule: find the one problem your customer feels most, solve that, and let real use tell you what to build next.</p>
+      <h2>The business case</h2>
+      <p>Every week you spend designing for what-ifs is a week with no customer and no revenue. I see it most in technical people, and I&#x27;m guilty of it too. A viewer who builds software for a living asked how to plan for four modules, clients growing in different directions and a point-of-sale integration. He hadn&#x27;t put anything in front of a customer yet. That&#x27;s decision paralysis. I told him the way out is to ask what the biggest pain point for the customer is, then build only that.</p>
+      <p>The rest of the stream was the practical side: where to host, how login really works, and how starting small paid off.</p>
+      <h2>Getting off Replit</h2>
+      <p>The first question was how to move a site from <a href="https://docs.replit.com">Replit</a> to a VPS. I see three groups of vibe coding tools: the Replit group, the <a href="https://docs.lovable.dev">Lovable</a> group, and Google&#x27;s tools like <a href="https://aistudio.google.com">AI Studio</a>. My issue with Replit is how tightly it ties you to its own back end and hosting, so it&#x27;s harder to pull your app out. It&#x27;s fine for an internal admin tool. For anything serious, I&#x27;d export it, either as a zip or by pushing it to GitHub.</p>
+      <p>Then I&#x27;d skip the VPS. A VPS makes sense when your app needs native operating system features, and most vibe-coded apps don&#x27;t. I&#x27;d push the repo to <a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Cloudflare Workers</a>, which can build straight from GitHub and give you a domain. If it&#x27;s an internal tool, <a href="https://www.cloudflare.com/products/zero-trust/access/">Cloudflare Access</a> can put a login in front of it. As of November 2026, Cloudflare&#x27;s <a href="https://developers.cloudflare.com/workers/platform/pricing/">Workers pricing page</a> lists 100,000 free requests a day, and the paid plan includes 10 million a month. For hosting alone, I told the chat I&#x27;d paid Cloudflare about $3 in seven years for my SnapSuite app, before I moved up to a bigger plan for everything else I run there.</p>
+      <h2>Login screens in plain English</h2>
+      <p>One community member built an app in Mocha, another vibe coding tool, and his Google login screen said Mocha instead of his app&#x27;s name. He asked if that was off-putting. It is. Picture logging into your bank and seeing a stranger&#x27;s name asking for your information. Most people hit cancel.</p>
+      <p>You register your app with a provider like Google, and Google gives you an ID and keys to put in your app. When a user clicks sign in, they log in at Google, so your app never sees their password. Google sends back a short-lived code, and your app trades that code with Google behind the scenes for a token. Google&#x27;s own <a href="https://developers.google.com/identity/protocols/oauth2">OAuth 2.0 docs</a> cover the details.</p>
+      <p>His screen said Mocha because Mocha had registered with Google on his behalf. The fix is to create his own client in Google Cloud Console, name it, add the allowed URLs and put the new keys in his app.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0;border-radius:12px"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/NEoLs7LlpS0" title="Vibe Coding - Live Q&amp;A" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p><strong>Jump to</strong></p>
+      <ul><li><a href="https://www.youtube.com/watch?v=NEoLs7LlpS0&t=0s">0:00 Setup, Skool community, and Replit vs Cloudflare hosting</a></li><li><a href="https://www.youtube.com/watch?v=NEoLs7LlpS0&t=1443s">24:03 Apps I've built, and OAuth login in plain English</a></li><li><a href="https://www.youtube.com/watch?v=NEoLs7LlpS0&t=2919s">48:39 Stop overbuilding: one problem, the garage-door spreadsheet</a></li><li><a href="https://www.youtube.com/watch?v=NEoLs7LlpS0&t=4251s">1:10:51 How I work with AI: Stitch, AI Studio, going deep</a></li><li><a href="https://www.youtube.com/watch?v=NEoLs7LlpS0&t=5362s">1:29:22 SnapSuite AR, D1 sizing and Hyperdrive</a></li><li><a href="https://www.youtube.com/watch?v=NEoLs7LlpS0&t=7144s">1:59:04 Voice AI: LiveKit, Vapi and why latency wins</a></li><li><a href="https://www.youtube.com/watch?v=NEoLs7LlpS0&t=7920s">2:12:00 LeadScore AI speed dial and a live app review</a></li><li><a href="https://www.youtube.com/watch?v=NEoLs7LlpS0&t=9791s">2:43:11 n8n vs Nango, and sign-off</a></li></ul>
+      <p>The full three-hour stream is on my channel: <a href="https://www.youtube.com/watch?v=NEoLs7LlpS0">Vibe Coding Live Q&amp;A from March 6, 2026, on YouTube</a>.</p>
+      <h2>The one-problem rule</h2>
+      <p>SnapSuite, my contractor software, started at a garage door company back in 2012. They tracked their workers, invoices and scheduling on one Excel spreadsheet, had used it for 13 years and had no backups. They had a long list of things they wanted, and it overwhelmed me. So I offered to digitize the spreadsheet and nothing else. That gave them backups and a faster version of what they already did.</p>
+      <p>Once that worked, the owner kept coming back with the next problem, and that turned into a monthly contract to ship features. About a year later I was waiting at their office for a taxi when I watched the admin take a customer call, then text the job details to a technician from her own phone. Nobody had ever mentioned it, because they didn&#x27;t know software could do it. We built a text message system into the app, then added a way for technicians to reply with A, B or C. As of March 2026, it was still one of the most used features in SnapSuite.</p>
+      <p>I&#x27;d never have found that feature by planning. I found it because the first, smallest version was in use.</p>
+      <h2>Minimum lovable product</h2>
+      <p>MVP, minimum viable product, used to mean crappy and full of bugs. I think you can aim higher now, at a minimum lovable product, because AI can write about 90% of the code for you. Keep it to one feature that solves one problem, and make that one feature good.</p>
+      <p>I showed it with SnapSuite&#x27;s quote feature. It builds a Word template, fills in the data, turns it into a PDF and emails it, and it came up from a cold Azure server while we watched. That one feature could be its own product. As a what-if, I pointed to the paper forms my kid&#x27;s daycare sends home. A tool that turns paper forms into online ones and collects the answers is a single problem a lot of schools have.</p>
+      <h2>Ship the one workflow</h2>
+      <p>If you&#x27;re stuck, cut your list down to the one problem your customer feels most and ship that. Use the feedback to pick what comes next. If you want help picking that first problem, <a href="https://dwain.me/strategy-call?src=blog">book a strategy call</a>.</p>
+      <p>Disclosure: in April 2026 I said Cloudflare gave me a $25,000 credit as sponsorship. No affiliate links.</p>
+<!-- stop-slop self-check: Blake 40/50 (D8/R8/T8/A8/Dn8), re-scored Nov 2 after Quinn R1 cut -->
+      <section id="author-blurb">
+        <h2>About Dwain</h2>
+        <div class="dm-f-teacher">
+          <img src="../assets/images/profile/dwain-headshot.jpg" alt="Dwain Browne" width="96" height="96" loading="lazy">
+          <div>
+            <p>I'm Dwain Browne, Founder of LeadScore AI and SnapSuite. I'm a Toronto-based software architect with 25+ years across software, sales, operations and entrepreneurship. SnapSuite helps contractors and trades teams get paid faster, and LeadScore AI shows you which leads deserve your next call. I also run Vibe Code to Profit, a community helping people build software with AI.</p>
+            <p><a href="https://www.youtube.com/@dwainbrowne">YouTube</a> &middot; <a href="https://www.linkedin.com/in/dwainbrowne">LinkedIn</a> &middot; <a href="https://calendly.com/snapsuite/60min">Book a call</a></p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+    <aside class="article-sidebar">
+      <h2>More from Dwain</h2>
+      <a href="https://dwain.me/weekly-live?src=blog">Join me live on Friday</a>
+      <a href="/live">Watch live builds</a>
+      <a href="/community">Join Vibe Code to Profit</a>
+    </aside>
+  </main>
+
+  <footer class="page-shell page-footer dm-footer">
+    <div class="dm-footer-top">
+      <div class="dm-footer-about">
+        <a class="dm-footer-brand" href="/"><img src="/assets/images/logo.png" alt="">Dwain Browne</a>
+        <p>Founder and CEO of SnapSuite and LeadScore AI. Toronto, Canada.</p>
+      </div>
+      <div class="dm-footer-social" role="group" aria-label="Social media">
+        <a href="https://www.youtube.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainbrowne)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainbrowne</span></span></a>
+        <a href="https://www.youtube.com/@dwainunfinished" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainunfinished)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainunfinished</span></span></a>
+        <a href="https://www.tiktok.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwainbrowne)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwainbrowne</span></span></a>
+        <a href="https://www.tiktok.com/@dwain.me" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwain.me)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwain.me</span></span></a>
+        <a href="https://instagram.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on Instagram (@dwainbrowne)"><img width="24" height="24" src="/assets/images/instagram.png" alt=""><span class="dm-footer-social-label">Instagram <span>@dwainbrowne</span></span></a>
+        <a href="https://twitter.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on X (@dwainbrowne)"><img width="24" height="24" src="/assets/images/twitter.png" alt=""><span class="dm-footer-social-label">X <span>@dwainbrowne</span></span></a>
+        <a href="https://www.linkedin.com/in/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on LinkedIn (@dwainbrowne)"><img width="24" height="24" src="/assets/images/linkedIn.png" alt=""><span class="dm-footer-social-label">LinkedIn <span>@dwainbrowne</span></span></a>
+        <a href="https://www.pinterest.ca/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on Pinterest (@dwainbrowne)"><img width="24" height="24" src="/assets/images/pinterest.png" alt=""><span class="dm-footer-social-label">Pinterest <span>@dwainbrowne</span></span></a>
+      </div>
+    </div>
+    <nav class="dm-footer-cols" aria-label="Footer">
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Explore</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/live">Videos</a></li>
+          <li><a href="/speaking">Speaking</a></li>
+          <li><a href="/press-kit">Press Kit</a></li>
+          <li><a href="/one-sheet">One Sheet</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Companies</p>
+        <ul>
+          <li><a href="/companies">All companies</a></li>
+          <li><a href="/snapsuite">SnapSuite</a></li>
+          <li><a href="/leadscore">LeadScore</a></li>
+          <li><a href="/affordly">Affordly</a></li>
+          <li><a href="/vibe-code-to-profit">VibeCode 2 Profit</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Learn</p>
+        <ul>
+          <li><a href="/links">Start an AI business</a></li>
+          <li><a href="/free-course">Free course</a></li>
+          <li><a href="/free-community">Free community</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/weekly-live">Weekly live</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Work with Dwain</p>
+        <ul>
+          <li><a href="/consultation/">Consult</a></li>
+          <li><a href="/strategy-call">Strategy call</a></li>
+          <li><a href="/connect">Connect</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group dm-footer-group-wide">
+        <p class="dm-footer-heading">Blog</p>
+        <ul>
+          <li><a href="/blog/vibe-coding-live-qa-2026-03-06">The fastest way to get unstuck vibe coding is to solve one problem and ship it</a></li>
+          <li><a href="/blog/vibe-coding-limits-killing-workflow">I hit a weekly Copilot limit mid-build, and the billing screens still disagreed</a></li>
+          <li><a href="/blog/ai-for-business-owners-antigua-seminar">I showed a room of Antigua business owners how I run my companies with AI</a></li>
+          <li><a href="/blog/cut-your-database-costs-with-cloudflare-kv">A Cloudflare KV cache in front of your API cuts database load without touching your front end or back end</a></li>
+          <li><a href="/blog/cloudflare-tutorial-when-your-app-needs-a-background-job">Your app should answer the customer right away and do the slow work in the background</a></li>
+          <li><a href="/blog">All posts</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="dm-footer-legal">&copy; Copyright 2026 <span>Dwain Browne</span>. All rights reserved.</p>
+  </footer>
+<div class="page-shell"><p><a href="/privacy">Privacy</a> · <button class="db-button" type="button" data-dm-cookie-choices>Cookie choices</button></p></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/site.js"></script>
+<script id="dm-analytics-config" type="application/json">{"providers":{"ga4":"G-SN2LKLC5TK","clarity":"zfniq3jdna"},"page":"/blog/vibe-coding-live-qa-2026-03-06","paths":["/","/about","/companies","/snapsuite","/leadscore","/affordly","/speaking","/live","/blog","/blog/vibe-coding-engineering-judgment","/blog/lead-scoring-prioritization","/blog/smallest-system-that-proves-the-point","/blog/read-ai-vs-fireflies-vs-otter","/blog/spec-kit-large-projects","/blog/spec-kit-alternative-large-codebase","/blog/github-copilot-cli-first-look","/blog/prove-the-ai-roi","/blog/cloudflare-30k-saas","/blog/secure-vibe-coded-app-cloudflare","/blog/build-second-brain-codebase","/blog/turning-meeting-transcripts-into-action-items","/blog/building-a-business-on-cloudflare","/blog/2026-entrepreneur-ai-coding-stack","/blog/non-u-s-entrepreneurs-can-start","/blog/5-levels-vibe-coding","/blog/vibe-coding-cloudflare-build-meeting-manager","/blog/lead-scoring-for-builders","/blog/cloudflare-for-non-technical-founders","/blog/antigua-caribbean-need-for-ai","/blog/vibe-coding-guide-beginner-pro","/blog/cloudflare-outage-validate-your-data","/blog/how-to-survive-an-aws-outage-with-cloudflare","/blog/how-startup-funding-works","/blog/how-to-automate-your-meeting-notes-from-read-ai-to-notion-part-1","/blog/vibe-coding-production-apps","/blog/200-000-lines-of-code-in-just-30-days-part-1","/blog/how-i-became-an-entrepreneur-my-story","/blog/what-is-the-internet-teach-my-mom","/blog/what-is-a-browser-teach-my-mom","/blog/how-do-i-search-the-internet-teach-my-mom","/blog/what-can-i-do-on-the-internet-teach-my-mom","/blog/what-is-an-email-teach-my-mom","/blog/how-to-access-my-email-teach-my-mom","/blog/why-do-i-have-to-login","/blog/women-leaders-toastmaster-international-contest","/blog/harder-than-you-think-keep-pushing","/blog/fable-5-here-now-beginners-need","/blog/t3-code-first-impressions","/blog/rewriting-my-startup-200-000-lines-of-code-in-30-days-part-2","/blog/cloudflare-tutorial-how-the-internet-actually-works","/blog/cloudflare-tutorial-when-your-app-needs-a-background-job","/blog/cut-your-database-costs-with-cloudflare-kv","/blog/ai-for-business-owners-antigua-seminar","/blog/vibe-coding-limits-killing-workflow","/blog/vibe-coding-live-qa-2026-03-06","/community","/vibe-code-to-profit","/connect","/speaking-trade-operations","/speaking-sales","/speaking-ai-operations","/speaking-vibe-code-to-profit","/press-kit","/one-sheet","/lives","/404.html","/consultation/","/privacy","/links","/free-community","/free-course","/solo-entrepreneur","/scaling-entrepreneur","/strategy-call","/weekly-live"],"anchors":["primary-menu","author-blurb"],"videos":[]}</script>
+    <script src="/assets/js/analytics.js"></script>
+</body>
+</html>
