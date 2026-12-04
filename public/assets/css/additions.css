@@ -3185,3 +3185,22 @@ html[data-dm-funnel]::-webkit-scrollbar {
 		transform: none;
 	}
 }
+
+/* Blog card titles are links (Dwain 4-Dec). The generic ".article-card a" rule
+   styles the "Read post" button (uppercase, red, 13px, margin-top), so the
+   title link resets all of that and inherits the card heading style. */
+.article-card h3 a {
+	display: inline;
+	margin: 0;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+	color: inherit;
+	text-decoration: none;
+}
+
+.article-card h3 a:hover,
+.article-card h3 a:focus-visible {
+	color: #C5283D;
+	text-decoration: underline;
+}
