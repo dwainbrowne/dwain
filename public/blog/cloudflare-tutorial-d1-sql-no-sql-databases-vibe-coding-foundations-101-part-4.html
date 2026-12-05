@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>SQL vs NoSQL for Beginners (and Where Cloudflare D1 Fits) | Dwain Browne</title>
+    <meta name="description" content="In a November 2025 video, Dwain Browne explained SQL vs NoSQL for beginners: why pages read from a database, a first query, and where Cloudflare D1 fits.">
+    <meta property="article:published_time" content="2025-11-14T05:24:00-05:00">
+    <meta property="article:modified_time" content="2026-12-05">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,500,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css?v=20260529-9">
+    <link rel="stylesheet" type="text/css" href="../assets/css/additions.css">
+    <link rel="canonical" href="https://dwain.me/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <meta name="author" content="Dwain Browne">
+    <meta property="og:site_name" content="Dwain Browne">
+    <meta property="og:title" content="SQL vs NoSQL for Beginners (and Where Cloudflare D1 Fits) | Dwain Browne">
+    <meta property="og:description" content="In a November 2025 video, Dwain Browne explained SQL vs NoSQL for beginners: why pages read from a database, a first query, and where Cloudflare D1 fits.">
+    <meta property="og:url" content="https://dwain.me/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4">
+    <meta property="og:image" content="https://dwain.me/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwain Browne, founder and CEO of SnapSuite and LeadScore AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dwainbrowne">
+    <meta name="twitter:title" content="SQL vs NoSQL for Beginners (and Where Cloudflare D1 Fits) | Dwain Browne">
+    <meta name="twitter:description" content="In a November 2025 video, Dwain Browne explained SQL vs NoSQL for beginners: why pages read from a database, a first query, and where Cloudflare D1 fits.">
+    <meta name="twitter:image" content="https://dwain.me/assets/images/og-image.png">
+    <script>
+(function () {
+  try {
+    var ss = window.sessionStorage, ls = window.localStorage, q = new URLSearchParams(location.search);
+    var r = document.referrer || "", external = r && r.indexOf(location.host) < 0;
+    var tags = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "ref", "gclid", "fbclid", "ttclid"].forEach(function (k) {
+      var v = q.get(k); if (v) tags[k] = v.slice(0, 100);
+    });
+    var visit = JSON.stringify({ landing: (location.pathname + location.search).slice(0, 200), referrer: external ? r.slice(0, 300) : "", tags: tags, at: new Date().toISOString() });
+    if (!ss.getItem("dm-visit")) ss.setItem("dm-visit", visit);
+    if (!ls.getItem("dm-first")) ls.setItem("dm-first", visit);
+    var pages = JSON.parse(ss.getItem("dm-pages") || "[]");
+    if (pages[pages.length - 1] !== location.pathname) { pages.push(location.pathname); ss.setItem("dm-pages", JSON.stringify(pages.slice(-15))); }
+  } catch (e) {}
+})();
+</script>
+    <script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ss = window.sessionStorage;
+    if (q.get("full") === "1") { ss.setItem("dm-full", "1"); return; }
+    if (ss.getItem("dm-full")) return;
+    var ua = navigator.userAgent || "", ref = (document.referrer || "").toLowerCase();
+    if (ref.indexOf(location.host) > -1) return;
+    var phone = /iPhone|iPod|Android.*Mobile|Mobile Safari|musical_ly|BytedanceWebview|Instagram/i.test(ua) || (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600);
+    if (!phone) return;
+    var tag = (q.get("src") || q.get("ref") || q.get("utm_source") || "").toLowerCase();
+    var from = /tiktok|^tt$/.test(tag) || /musical_ly|bytedance|tiktok/i.test(ua) || /tiktok\.com/.test(ref) ? "tiktok"
+      : /instagram|^ig$/.test(tag) || /Instagram/.test(ua) || /instagram\.com/.test(ref) ? "instagram"
+      : /youtube|shorts|^yt$/.test(tag) || /youtube\.com|youtu\.be|android\.youtube/.test(ref) ? "youtube" : "";
+    if (!from) return;
+    ss.setItem("dm-social", from);
+    var home = /^\/(index(\.html)?)?$/.test(location.pathname);
+    if (home && !ss.getItem("dm-routed")) { ss.setItem("dm-routed", "1"); location.replace("/links?src=" + from); return; }
+    document.documentElement.setAttribute("data-dm-social", from);
+  } catch (e) {}
+})();
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://dwain.me/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4#article",
+  "mainEntityOfPage": "https://dwain.me/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4",
+  "headline": "Almost everything you see on a website comes from a database, and you need to know two kinds.",
+  "description": "In a November 2025 video, Dwain Browne explained SQL vs NoSQL for beginners: why pages read from a database, a first query, and where Cloudflare D1 fits.",
+  "image": "https://dwain.me/assets/images/og-image.png",
+  "datePublished": "2025-11-14T05:24:00-05:00",
+  "dateModified": "2026-12-05",
+  "articleSection": "Vibe coding",
+  "inLanguage": "en-CA",
+  "author": {
+    "@type": "Person",
+    "@id": "https://dwain.me/#person",
+    "name": "Dwain Browne",
+    "url": "https://dwain.me/about"
+  },
+  "publisher": {
+    "@id": "https://dwain.me/#person"
+  },
+  "isPartOf": {
+    "@id": "https://dwain.me/#website"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "Cloudflare Tutorial: D1, SQL, No SQL Databases: Vibe Coding Foundations 101: Part 4",
+    "description": "In a November 2025 video, Dwain Browne explained SQL vs NoSQL for beginners: why pages read from a database, a first query, and where Cloudflare D1 fits.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/yI3Tl8rld6k/hqdefault.jpg",
+    "uploadDate": "2025-11-14T05:24:00-05:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/yI3Tl8rld6k",
+    "contentUrl": "https://www.youtube.com/watch?v=yI3Tl8rld6k"
+  }
+}
+    </script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="site-page" data-clarity-mask="True">
+  <nav class="page-nav dm-header" aria-label="Primary navigation">
+    <a class="brand-link" href="/"><img src="../assets/images/logo.png" alt="">Dwain Browne</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="screen-reader-text">Menu</span>
+    </button>
+    <div class="page-nav-links" id="primary-menu">
+      <a href="/about">About</a>
+      <a href="/companies">Companies</a>
+      <a href="../consultation/">Consult</a>
+      <a href="/community">Community</a>
+      <a href="/links">Courses</a>
+      <a href="/speaking">Speaking</a>
+      <a href="/live">Videos</a>
+      <a href="/blog">Blog</a>
+      <a href="/connect">Connect</a>
+      <a class="dm-menu-cta" href="/connect#contact">Get in touch</a>
+    </div>
+    <a class="db-button primary dm-header-cta" href="/connect#contact">Get in touch</a>
+  </nav>
+
+  <main class="page-shell article-layout">
+    <article class="article-body">
+      <p class="article-meta">Vibe coding &middot; <time datetime="2025-11-14">November 14, 2025</time></p>
+      <h1>Almost everything you see on a website comes from a database, and you need to know two kinds.</h1>
+      <p>This is Part 4 of my Vibe Coding Foundations 101 series, which I published in November 2025. It&#x27;s for non-technical entrepreneurs and builders learning to vibe code on Cloudflare, though the ideas work with any provider. If you&#x27;re a developer, this one isn&#x27;t for you. So far the series has covered a client and a server serving web pages, and how pages become dynamic. Now comes the third piece: the database.</p>
+      <h2>The business case</h2>
+      <p>When you vibe code an app, the AI will make database decisions for you. If you don&#x27;t know the basics, you can&#x27;t tell whether it made a good one. My mission is to help a million people build production-grade applications, and that starts with knowing what&#x27;s under the page. You don&#x27;t need to write SQL for a living. You need enough to ask the right questions.</p>
+      <h2>The third piece behind every page</h2>
+      <p>Most of the information you see online comes from a database. Product listings on <a href="https://www.aboutamazon.com">Amazon</a>, a <a href="https://www.shopify.com">Shopify</a> store, <a href="https://www.google.com">Google</a> search results: the titles, prices and descriptions are stored in a database and pulled into the page.</p>
+      <p>You could store all that as files on disk, but that&#x27;s too slow. Databases are built with better structures for serving information fast.</p>
+      <h2>SQL vs NoSQL</h2>
+      <p>There are more types, but for this conversation there are two: SQL and NoSQL.</p>
+      <p>SQL stands for Structured Query Language. A SQL database is relational. It stores data in tables made of columns and rows.</p>
+      <p>A NoSQL database stores data as documents, often JSON: key-value pairs inside curly braces, such as a name and an address.</p>
+      <h2>A spreadsheet works like a table</h2>
+      <p>The easiest way to picture a SQL table is a spreadsheet. A <a href="https://workspace.google.com/products/sheets/">Google Sheet</a> or an <a href="https://www.microsoft.com/en-us/microsoft-365/excel">Excel</a> file works like a table in a database.</p>
+      <p>In the video I took a product page from <a href="https://shopping.google.com">Google Shopping</a> and mapped it to columns: title, price and description. Each product became a row, a list of dress pants. Then I added an ID column, so every row has its own number.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0;border-radius:12px"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/yI3Tl8rld6k" title="Cloudflare Tutorial - D1, SQL, No SQL Databases - Vibe Coding Foundations 101 - Part 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p><strong>Jump to</strong></p>
+      <ul>
+      <li><a href="https://www.youtube.com/watch?v=yI3Tl8rld6k&amp;t=0s">0:00 Databases for vibe coders</a></li>
+      <li><a href="https://www.youtube.com/watch?v=yI3Tl8rld6k&amp;t=77s">1:17 Client, server and the database</a></li>
+      <li><a href="https://www.youtube.com/watch?v=yI3Tl8rld6k&amp;t=187s">3:07 SQL vs NoSQL</a></li>
+      <li><a href="https://www.youtube.com/watch?v=yI3Tl8rld6k&amp;t=291s">4:51 A spreadsheet as a database</a></li>
+      <li><a href="https://www.youtube.com/watch?v=yI3Tl8rld6k&amp;t=392s">6:32 Writing a SQL query</a></li>
+      <li><a href="https://www.youtube.com/watch?v=yI3Tl8rld6k&amp;t=558s">9:18 NoSQL queries look like SQL too</a></li>
+      <li><a href="https://www.youtube.com/watch?v=yI3Tl8rld6k&amp;t=588s">9:48 Which database: T-SQL, MySQL, Postgres, Oracle, D1</a></li>
+      <li><a href="https://www.youtube.com/watch?v=yI3Tl8rld6k&amp;t=683s">11:23 From query to web page</a></li>
+      </ul>
+      <p>I walk through the spreadsheet and the query on screen in the full video on my channel: <a href="https://www.youtube.com/watch?v=yI3Tl8rld6k">SQL vs NoSQL and Cloudflare D1 on YouTube</a>.</p>
+      <h2>Your first query</h2>
+      <p>A query is how you ask the database for data. To get the product with ID 2:</p>
+      <code>SELECT * FROM products WHERE id = 2;</code>
+      <p>To find every product with "dress pants" in its title, use a wildcard. The percent signs mean "anything before or after":</p>
+      <code>SELECT * FROM products WHERE title LIKE '%dress pants%';</code>
+      <p>That&#x27;s most of what a page needs: pick the table, say which rows you want, and let the database return them.</p>
+      <h2>NoSQL often looks like SQL too</h2>
+      <p>Many NoSQL databases still let you query with a SQL-style syntax, which I called ironic in the video. "NoSQL" is about how the data is stored, not always about how you ask for it.</p>
+      <h2>The names you&#x27;ll hear</h2>
+      <p>Microsoft&#x27;s SQL dialect is T-SQL, short for Transact-SQL, used in <a href="https://www.microsoft.com/en-us/sql-server">SQL Server</a> and <a href="https://azure.microsoft.com/en-us/products/azure-sql">Azure SQL</a>. <a href="https://en.wikipedia.org/wiki/MySQL">MySQL</a> is open source. <a href="https://en.wikipedia.org/wiki/Oracle_Database">Oracle</a> is, in my view, more for the enterprise, and Microsoft more for small and midsize businesses. When I recorded this, I called <a href="https://www.postgresql.org">Postgres</a> the cool kid everybody was using.</p>
+      <p>Cloudflare has <a href="https://developers.cloudflare.com/d1/">D1</a>, a serverless SQL database built on <a href="https://sqlite.org">SQLite</a>. It&#x27;s a bit different from the others. To see what a full product on Cloudflare looks like, read <a href="https://dwain.me/blog/cloudflare-30k-saas">how I run a SaaS on Cloudflare</a>.</p>
+      <h2>From query to page</h2>
+      <p>Putting it together: the server runs the SQL, puts the results into the page and sends the page to the user. Almost every website has some form of database behind it. Next in the series is stateful vs stateless.</p>
+      <p>Disclosure: in April 2026 I said Cloudflare gave me a $25,000 credit as sponsorship. No affiliate links.</p>
+      <p>If you want to learn this alongside other builders, <a href="https://www.skool.com/vibe-code-to-profit-7601">join Vibe Code to Profit</a>.</p>
+      <section id="author-blurb">
+        <h2>About Dwain</h2>
+        <div class="dm-f-teacher">
+          <img src="../assets/images/profile/dwain-headshot.jpg" alt="Dwain Browne" width="96" height="96" loading="lazy">
+          <div>
+            <p>I'm Dwain Browne, Founder of LeadScore AI and SnapSuite. I'm a Toronto-based software architect with 25+ years across software, sales, operations and entrepreneurship. SnapSuite helps contractors and trades teams get paid faster, and LeadScore AI shows you which leads deserve your next call. I also run Vibe Code to Profit, a community helping people build software with AI.</p>
+            <p><a href="https://www.youtube.com/@dwainbrowne">YouTube</a> &middot; <a href="https://www.linkedin.com/in/dwainbrowne">LinkedIn</a> &middot; <a href="https://calendly.com/snapsuite/60min">Book a call</a></p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+    <aside class="article-sidebar">
+      <h2>More from Dwain</h2>
+      <a href="https://www.skool.com/vibe-code-to-profit-7601">Join Vibe Code to Profit</a>
+      <a href="/live">Watch live builds</a>
+      <a href="/community">Join Vibe Code to Profit</a>
+    </aside>
+  </main>
+
+  <footer class="page-shell page-footer dm-footer">
+    <div class="dm-footer-top">
+      <div class="dm-footer-about">
+        <a class="dm-footer-brand" href="/"><img src="/assets/images/logo.png" alt="">Dwain Browne</a>
+        <p>Founder and CEO of SnapSuite and LeadScore AI. Toronto, Canada.</p>
+      </div>
+      <div class="dm-footer-social" role="group" aria-label="Social media">
+        <a href="https://www.youtube.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainbrowne)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainbrowne</span></span></a>
+        <a href="https://www.youtube.com/@dwainunfinished" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainunfinished)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainunfinished</span></span></a>
+        <a href="https://www.tiktok.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwainbrowne)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwainbrowne</span></span></a>
+        <a href="https://www.tiktok.com/@dwain.me" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwain.me)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwain.me</span></span></a>
+        <a href="https://instagram.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on Instagram (@dwainbrowne)"><img width="24" height="24" src="/assets/images/instagram.png" alt=""><span class="dm-footer-social-label">Instagram <span>@dwainbrowne</span></span></a>
+        <a href="https://twitter.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on X (@dwainbrowne)"><img width="24" height="24" src="/assets/images/twitter.png" alt=""><span class="dm-footer-social-label">X <span>@dwainbrowne</span></span></a>
+        <a href="https://www.linkedin.com/in/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on LinkedIn (@dwainbrowne)"><img width="24" height="24" src="/assets/images/linkedIn.png" alt=""><span class="dm-footer-social-label">LinkedIn <span>@dwainbrowne</span></span></a>
+        <a href="https://www.pinterest.ca/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on Pinterest (@dwainbrowne)"><img width="24" height="24" src="/assets/images/pinterest.png" alt=""><span class="dm-footer-social-label">Pinterest <span>@dwainbrowne</span></span></a>
+      </div>
+    </div>
+    <nav class="dm-footer-cols" aria-label="Footer">
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Explore</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/live">Videos</a></li>
+          <li><a href="/speaking">Speaking</a></li>
+          <li><a href="/press-kit">Press Kit</a></li>
+          <li><a href="/one-sheet">One Sheet</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Companies</p>
+        <ul>
+          <li><a href="/companies">All companies</a></li>
+          <li><a href="/snapsuite">SnapSuite</a></li>
+          <li><a href="/leadscore">LeadScore</a></li>
+          <li><a href="/affordly">Affordly</a></li>
+          <li><a href="/vibe-code-to-profit">VibeCode 2 Profit</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Learn</p>
+        <ul>
+          <li><a href="/links">Start an AI business</a></li>
+          <li><a href="/free-course">Free course</a></li>
+          <li><a href="/free-community">Free community</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/weekly-live">Weekly live</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Work with Dwain</p>
+        <ul>
+          <li><a href="/consultation/">Consult</a></li>
+          <li><a href="/strategy-call">Strategy call</a></li>
+          <li><a href="/connect">Connect</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group dm-footer-group-wide">
+        <p class="dm-footer-heading">Blog</p>
+        <ul>
+          <li><a href="/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4">Almost everything you see on a website comes from a database, and you need to know two kinds</a></li>
+          <li><a href="/blog/cloudflare-tutorial-what-is-ssr-vs-spa">If you&#x27;re building a SaaS app, you&#x27;re building a single-page app</a></li>
+          <li><a href="/blog/gpt-5-vs-claude-4-dotnet-test">I gave GPT-5 and Claude 4 the same loose prompt on a real .NET app</a></li>
+          <li><a href="/blog/cloudflare-tutorial-how-web-request-flows">Loading a website comes down to fetching a file from someone else&#x27;s computer</a></li>
+          <li><a href="/blog/being-an-entrepreneur">In 2016 I told a Toastmasters club that every entrepreneur starts by sizing up their own risk</a></li>
+          <li><a href="/blog">All posts</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="dm-footer-legal">&copy; Copyright 2026 <span>Dwain Browne</span>. All rights reserved.</p>
+  </footer>
+<div class="page-shell"><p><a href="/privacy">Privacy</a> · <button class="db-button" type="button" data-dm-cookie-choices>Cookie choices</button></p></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/site.js"></script>
+<script id="dm-analytics-config" type="application/json">{"providers":{"ga4":"G-SN2LKLC5TK","clarity":"zfniq3jdna"},"page":"/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4","paths":["/","/about","/companies","/snapsuite","/leadscore","/affordly","/speaking","/live","/blog","/blog/vibe-coding-engineering-judgment","/blog/lead-scoring-prioritization","/blog/smallest-system-that-proves-the-point","/blog/read-ai-vs-fireflies-vs-otter","/blog/spec-kit-large-projects","/blog/spec-kit-alternative-large-codebase","/blog/github-copilot-cli-first-look","/blog/prove-the-ai-roi","/blog/cloudflare-30k-saas","/blog/secure-vibe-coded-app-cloudflare","/blog/build-second-brain-codebase","/blog/turning-meeting-transcripts-into-action-items","/blog/building-a-business-on-cloudflare","/blog/2026-entrepreneur-ai-coding-stack","/blog/non-u-s-entrepreneurs-can-start","/blog/5-levels-vibe-coding","/blog/vibe-coding-cloudflare-build-meeting-manager","/blog/lead-scoring-for-builders","/blog/cloudflare-for-non-technical-founders","/blog/antigua-caribbean-need-for-ai","/blog/vibe-coding-guide-beginner-pro","/blog/cloudflare-outage-validate-your-data","/blog/how-to-survive-an-aws-outage-with-cloudflare","/blog/how-startup-funding-works","/blog/how-to-automate-your-meeting-notes-from-read-ai-to-notion-part-1","/blog/vibe-coding-production-apps","/blog/200-000-lines-of-code-in-just-30-days-part-1","/blog/how-i-became-an-entrepreneur-my-story","/blog/what-is-the-internet-teach-my-mom","/blog/what-is-a-browser-teach-my-mom","/blog/how-do-i-search-the-internet-teach-my-mom","/blog/what-can-i-do-on-the-internet-teach-my-mom","/blog/what-is-an-email-teach-my-mom","/blog/how-to-access-my-email-teach-my-mom","/blog/why-do-i-have-to-login","/blog/women-leaders-toastmaster-international-contest","/blog/harder-than-you-think-keep-pushing","/blog/fable-5-here-now-beginners-need","/blog/t3-code-first-impressions","/blog/rewriting-my-startup-200-000-lines-of-code-in-30-days-part-2","/blog/cloudflare-tutorial-how-the-internet-actually-works","/blog/cloudflare-tutorial-when-your-app-needs-a-background-job","/blog/cut-your-database-costs-with-cloudflare-kv","/blog/ai-for-business-owners-antigua-seminar","/blog/vibe-coding-limits-killing-workflow","/blog/vibe-coding-live-qa-2026-03-06","/blog/why-cloudflare-in-2025-a-developer-entrepreneur-s-take-not-s","/blog/cloudflare-containers-explained-deploy-your-first-app-in-minutes","/blog/things-will-get-messy","/blog/vibe-coding-cloudflare-building-meeting-manager","/blog/is-cloudflare-the-best-choice-in-2026","/blog/being-an-entrepreneur","/blog/cloudflare-tutorial-how-web-request-flows","/blog/gpt-5-vs-claude-4-dotnet-test","/blog/cloudflare-tutorial-what-is-ssr-vs-spa","/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4","/community","/vibe-code-to-profit","/connect","/speaking-trade-operations","/speaking-sales","/speaking-ai-operations","/speaking-vibe-code-to-profit","/press-kit","/one-sheet","/lives","/404.html","/consultation/","/privacy","/links","/free-community","/free-course","/solo-entrepreneur","/scaling-entrepreneur","/strategy-call","/weekly-live"],"anchors":["primary-menu","author-blurb"],"videos":[]}</script>
+    <script src="/assets/js/analytics.js"></script>
+</body>
+</html>
