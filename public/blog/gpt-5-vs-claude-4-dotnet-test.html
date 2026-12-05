@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>GPT-5 vs Claude for Coding on a Real .NET App | Dwain Browne</title>
+    <meta name="description" content="In an August 2025 GPT-5 vs Claude for coding test, Dwain Browne gave both the same loose prompt on a real .NET app and compared speed, fixes and file layout.">
+    <meta property="article:published_time" content="2025-08-14T12:02:00-04:00">
+    <meta property="article:modified_time" content="2026-12-05">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,500,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css?v=20260529-9">
+    <link rel="stylesheet" type="text/css" href="../assets/css/additions.css">
+    <link rel="canonical" href="https://dwain.me/blog/gpt-5-vs-claude-4-dotnet-test">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <meta name="author" content="Dwain Browne">
+    <meta property="og:site_name" content="Dwain Browne">
+    <meta property="og:title" content="GPT-5 vs Claude for Coding on a Real .NET App | Dwain Browne">
+    <meta property="og:description" content="In an August 2025 GPT-5 vs Claude for coding test, Dwain Browne gave both the same loose prompt on a real .NET app and compared speed, fixes and file layout.">
+    <meta property="og:url" content="https://dwain.me/blog/gpt-5-vs-claude-4-dotnet-test">
+    <meta property="og:image" content="https://dwain.me/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwain Browne, founder and CEO of SnapSuite and LeadScore AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dwainbrowne">
+    <meta name="twitter:title" content="GPT-5 vs Claude for Coding on a Real .NET App | Dwain Browne">
+    <meta name="twitter:description" content="In an August 2025 GPT-5 vs Claude for coding test, Dwain Browne gave both the same loose prompt on a real .NET app and compared speed, fixes and file layout.">
+    <meta name="twitter:image" content="https://dwain.me/assets/images/og-image.png">
+    <script>
+(function () {
+  try {
+    var ss = window.sessionStorage, ls = window.localStorage, q = new URLSearchParams(location.search);
+    var r = document.referrer || "", external = r && r.indexOf(location.host) < 0;
+    var tags = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "ref", "gclid", "fbclid", "ttclid"].forEach(function (k) {
+      var v = q.get(k); if (v) tags[k] = v.slice(0, 100);
+    });
+    var visit = JSON.stringify({ landing: (location.pathname + location.search).slice(0, 200), referrer: external ? r.slice(0, 300) : "", tags: tags, at: new Date().toISOString() });
+    if (!ss.getItem("dm-visit")) ss.setItem("dm-visit", visit);
+    if (!ls.getItem("dm-first")) ls.setItem("dm-first", visit);
+    var pages = JSON.parse(ss.getItem("dm-pages") || "[]");
+    if (pages[pages.length - 1] !== location.pathname) { pages.push(location.pathname); ss.setItem("dm-pages", JSON.stringify(pages.slice(-15))); }
+  } catch (e) {}
+})();
+</script>
+    <script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ss = window.sessionStorage;
+    if (q.get("full") === "1") { ss.setItem("dm-full", "1"); return; }
+    if (ss.getItem("dm-full")) return;
+    var ua = navigator.userAgent || "", ref = (document.referrer || "").toLowerCase();
+    if (ref.indexOf(location.host) > -1) return;
+    var phone = /iPhone|iPod|Android.*Mobile|Mobile Safari|musical_ly|BytedanceWebview|Instagram/i.test(ua) || (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600);
+    if (!phone) return;
+    var tag = (q.get("src") || q.get("ref") || q.get("utm_source") || "").toLowerCase();
+    var from = /tiktok|^tt$/.test(tag) || /musical_ly|bytedance|tiktok/i.test(ua) || /tiktok\.com/.test(ref) ? "tiktok"
+      : /instagram|^ig$/.test(tag) || /Instagram/.test(ua) || /instagram\.com/.test(ref) ? "instagram"
+      : /youtube|shorts|^yt$/.test(tag) || /youtube\.com|youtu\.be|android\.youtube/.test(ref) ? "youtube" : "";
+    if (!from) return;
+    ss.setItem("dm-social", from);
+    var home = /^\/(index(\.html)?)?$/.test(location.pathname);
+    if (home && !ss.getItem("dm-routed")) { ss.setItem("dm-routed", "1"); location.replace("/links?src=" + from); return; }
+    document.documentElement.setAttribute("data-dm-social", from);
+  } catch (e) {}
+})();
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://dwain.me/blog/gpt-5-vs-claude-4-dotnet-test#article",
+  "mainEntityOfPage": "https://dwain.me/blog/gpt-5-vs-claude-4-dotnet-test",
+  "headline": "I gave GPT-5 and Claude 4 the same loose prompt on a real .NET app.",
+  "description": "In an August 2025 GPT-5 vs Claude for coding test, Dwain Browne gave both the same loose prompt on a real .NET app and compared speed, fixes and file layout.",
+  "image": "https://dwain.me/assets/images/og-image.png",
+  "datePublished": "2025-08-14T12:02:00-04:00",
+  "dateModified": "2026-12-05",
+  "articleSection": "AI developer",
+  "keywords": "AI",
+  "inLanguage": "en-CA",
+  "author": {
+    "@type": "Person",
+    "@id": "https://dwain.me/#person",
+    "name": "Dwain Browne",
+    "url": "https://dwain.me/about"
+  },
+  "publisher": {
+    "@id": "https://dwain.me/#person"
+  },
+  "isPartOf": {
+    "@id": "https://dwain.me/#website"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "GPT-5 vs. Claude 4.0: Real-World Developer Showdown",
+    "description": "In an August 2025 GPT-5 vs Claude for coding test, Dwain Browne gave both the same loose prompt on a real .NET app and compared speed, fixes and file layout.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/3j7kpviBM34/hqdefault.jpg",
+    "uploadDate": "2025-08-14T12:02:00-04:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/3j7kpviBM34",
+    "contentUrl": "https://www.youtube.com/watch?v=3j7kpviBM34"
+  }
+}
+    </script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="site-page" data-clarity-mask="True">
+  <nav class="page-nav dm-header" aria-label="Primary navigation">
+    <a class="brand-link" href="/"><img src="../assets/images/logo.png" alt="">Dwain Browne</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="screen-reader-text">Menu</span>
+    </button>
+    <div class="page-nav-links" id="primary-menu">
+      <a href="/about">About</a>
+      <a href="/companies">Companies</a>
+      <a href="../consultation/">Consult</a>
+      <a href="/community">Community</a>
+      <a href="/links">Courses</a>
+      <a href="/speaking">Speaking</a>
+      <a href="/live">Videos</a>
+      <a href="/blog">Blog</a>
+      <a href="/connect">Connect</a>
+      <a class="dm-menu-cta" href="/connect#contact">Get in touch</a>
+    </div>
+    <a class="db-button primary dm-header-cta" href="/connect#contact">Get in touch</a>
+  </nav>
+
+  <main class="page-shell article-layout">
+    <article class="article-body">
+      <p class="article-meta">AI developer &middot; <time datetime="2025-08-14">August 14, 2025</time></p>
+      <h1>I gave GPT-5 and Claude 4 the same loose prompt on a real .NET app.</h1>
+      <p>In August 2025, days after OpenAI released <a href="https://openai.com/index/introducing-gpt-5/">GPT-5</a>, I ran it head to head with <a href="https://www.anthropic.com/news/claude-4">Claude 4</a> on a .NET app I was building. Same prompt, same codebase, one git branch each. I came away telling developers to tune out the hype and spend real time with the models.</p>
+      <p>This was a 2025 test, and both models have newer versions now. Read it as a snapshot of how I chose between two models, not as a current ranking.</p>
+      <h2>The business case</h2>
+      <p>Claude 4 was my daily driver then. It was consistent, and it had made me a lot more productive building applications. My one complaint was context. On long runs it would run out, stop abruptly and restart.</p>
+      <p>GPT-5 arrived to rough press. One headline said OpenAI was <a href="https://www.wired.com/story/openai-gpt-5-backlash-sam-altman/">scrambling to update it after users revolted</a>. Another called it <a href="https://garymarcus.substack.com/p/gpt-5-overdue-overhyped-and-underwhelming">overdue, overhyped and underwhelming</a>. A popular Reddit post said Claude was amazing and GPT-5 was all about lowering cost. I agreed it was cheaper. In my own use it was also faster than Claude and doing as good a job.</p>
+      <p>We&#x27;ve gotten so used to what these models can do that a real improvement now reads as a small one. The novelty has worn off and the gains come in smaller steps. If you&#x27;re a developer or a technical founder, the model you work with every day affects how much you get done. Every vendor is paid to tell you its model is the best, so pick one off a benchmark chart or a forum thread and you may end up fighting it. The test that counts is your own codebase.</p>
+      <h2>Working with a model</h2>
+      <p>I think of a model like a co-worker. When you vibe with someone at the office, you get more done. That&#x27;s why the word fits vibe coding. If you don&#x27;t have a feel for how a model behaves, you get pulled into the numbers and the arguments about whether Grok or Gemini is better, and you lose sight of the work.</p>
+      <p>Two things mattered most to me. The first was tool calling. I&#x27;d stopped using GPT-4.1 inside the IDE because it didn&#x27;t find the related files it needed to make proper code changes. GPT-5 was much better at that. The second was staying on task. Claude 4 had been exceptional at not wandering off, and GPT-5 had caught up. My app was only around 14,000 to 15,000 lines of code, but as a codebase grows, the model has to stick to the job and trace the related classes when you refactor.</p>
+      <h2>The test setup</h2>
+      <p>The app sent verification codes to phones through <a href="https://www.twilio.com/docs/verify">Twilio</a>, using a public API. I wanted an internal, SDK-style class library so the rest of the app could send a code from its own logic.</p>
+      <p><a href="https://visualstudio.microsoft.com/">Visual Studio</a> is my main tool for <a href="https://dotnet.microsoft.com/">.NET</a>, but it didn&#x27;t offer GPT-5 at the time. <a href="https://code.visualstudio.com/">VS Code</a> with <a href="https://github.com/features/copilot">GitHub Copilot</a> listed GPT-5 as a preview, with Claude beside it, so I ran the agent there.</p>
+      <p>The prompt was loose on purpose. I wrote it the way I&#x27;d text a person: here&#x27;s the API I have, I want to send an SMS from inside the app, help me make the decisions. I wanted to see how loose I could be. Both models started from the same context. My Copilot instructions file links to a full architecture document, a software design record, the requirements, storage and email settings, and a task list.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0;border-radius:12px"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/3j7kpviBM34" title="GPT-5 vs. Claude 4.0: Real-World Developer Showdown" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p><strong>Jump to</strong></p>
+      <ul>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=0s">0:00 Introduction: Overview and Purpose</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=22s">0:22 My Background &amp; Current dev setup</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=90s">1:30 Initial Impressions of GPT-5</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=169s">2:49 Practical Usage Over Hype</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=256s">4:16 GPT-5 Key Improvements</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=416s">6:56 Real coding task: Twilio SMS SDK</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=736s">12:16 Testing GPT-5 workflow &amp; results</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=933s">15:33 Testing Claude 4 workflow &amp; results</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3j7kpviBM34&amp;t=1342s">22:22 Final Conclusions and Recommendations</a></li>
+      </ul>
+      <p>I run both models on screen in the full video on my channel: <a href="https://www.youtube.com/watch?v=3j7kpviBM34">GPT-5 vs. Claude 4.0, a real-world developer showdown on YouTube</a>.</p>
+      <h2>How GPT-5 did</h2>
+      <p>GPT-5 picked up my instructions file and read more of the project before starting than OpenAI&#x27;s models had before. That&#x27;s how a person would approach it: work out what&#x27;s already done before changing anything. Then it built, much faster than Claude.</p>
+      <p>It also stopped as soon as the build failed. Claude would keep going after errors. GPT-5 waited for me, so I fed it the errors. My habit is to build in Visual Studio, open the error list and use copy row, which carries the line numbers along so the model gets proper context. With GPT-5 I had to point out errors more often than with Claude.</p>
+      <p>Two prompts got it to a clean build. It created the service I asked for, though it packed the code into fewer files. With GPT-4, a task like this had given me problems.</p>
+      <h2>How Claude did</h2>
+      <p>Claude pulled the same files. Then it laid out a plan with bold text, icons and numbers, where GPT-5&#x27;s had been plain text. It&#x27;s a small touch, and it makes the plan easier to read.</p>
+      <p>Claude works in a loop: implement, check, reassess, fix. It&#x27;s slower and it&#x27;s consistent. That loop is also where my context complaint shows up. On a decent-sized codebase it reads a lot to find the right files, and in my runs it hit a cap. The editor kept asking if I wanted to continue iterating, and I kept clicking continue.</p>
+      <p>It caught a circular dependency and fixed it. It split the work into more files, with an SMS service, a model and an interface, following my instructions about where files belong. More files doesn&#x27;t automatically mean better code. It finished a good 10 minutes after GPT-5, with a successful build.</p>
+      <h2>Spend time with them</h2>
+      <p>My verdict was that the hype is only hype. GPT-5, Claude, DeepSeek, Llama: each vendor is paid to tell you its model is the best. Whether you write .NET, JavaScript or Java, spend the time with these tools on your own work, learn how each one behaves, and invest in the one that works for you.</p>
+      <p>GPT-5 was still marked preview in VS Code that week, so its tool calling had room to improve. That&#x27;s also why I&#x27;ve dated this test. The models have moved on since August 2025, so run the same kind of test on the current ones. You can see where my own setup went later in <a href="https://dwain.me/blog/2026-entrepreneur-ai-coding-stack">my 2026 AI coding stack</a>, and another hands-on test in <a href="https://dwain.me/blog/github-copilot-cli-first-look">GitHub Copilot CLI on a real calendar bug</a>. If you want help choosing and setting up AI coding tools for your own codebase, <a href="https://dwain.me/strategy-call?src=blog">book a strategy call</a>.</p>
+      <!-- Author blurb: shared component (author-blurb.md), rendered automatically at the end. Not pasted. -->
+      <section id="author-blurb">
+        <h2>About Dwain</h2>
+        <div class="dm-f-teacher">
+          <img src="../assets/images/profile/dwain-headshot.jpg" alt="Dwain Browne" width="96" height="96" loading="lazy">
+          <div>
+            <p>I'm Dwain Browne, Founder of LeadScore AI and SnapSuite. I'm a Toronto-based software architect with 25+ years across software, sales, operations and entrepreneurship. SnapSuite helps contractors and trades teams get paid faster, and LeadScore AI shows you which leads deserve your next call. I also run Vibe Code to Profit, a community helping people build software with AI.</p>
+            <p><a href="https://www.youtube.com/@dwainbrowne">YouTube</a> &middot; <a href="https://www.linkedin.com/in/dwainbrowne">LinkedIn</a> &middot; <a href="https://calendly.com/snapsuite/60min">Book a call</a></p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+    <aside class="article-sidebar">
+      <h2>More from Dwain</h2>
+      <a href="https://dwain.me/strategy-call?src=blog">Book a strategy call</a>
+      <a href="/live">Watch live builds</a>
+      <a href="/community">Join Vibe Code to Profit</a>
+    </aside>
+  </main>
+
+  <footer class="page-shell page-footer dm-footer">
+    <div class="dm-footer-top">
+      <div class="dm-footer-about">
+        <a class="dm-footer-brand" href="/"><img src="/assets/images/logo.png" alt="">Dwain Browne</a>
+        <p>Founder and CEO of SnapSuite and LeadScore AI. Toronto, Canada.</p>
+      </div>
+      <div class="dm-footer-social" role="group" aria-label="Social media">
+        <a href="https://www.youtube.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainbrowne)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainbrowne</span></span></a>
+        <a href="https://www.youtube.com/@dwainunfinished" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainunfinished)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainunfinished</span></span></a>
+        <a href="https://www.tiktok.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwainbrowne)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwainbrowne</span></span></a>
+        <a href="https://www.tiktok.com/@dwain.me" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwain.me)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwain.me</span></span></a>
+        <a href="https://instagram.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on Instagram (@dwainbrowne)"><img width="24" height="24" src="/assets/images/instagram.png" alt=""><span class="dm-footer-social-label">Instagram <span>@dwainbrowne</span></span></a>
+        <a href="https://twitter.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on X (@dwainbrowne)"><img width="24" height="24" src="/assets/images/twitter.png" alt=""><span class="dm-footer-social-label">X <span>@dwainbrowne</span></span></a>
+        <a href="https://www.linkedin.com/in/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on LinkedIn (@dwainbrowne)"><img width="24" height="24" src="/assets/images/linkedIn.png" alt=""><span class="dm-footer-social-label">LinkedIn <span>@dwainbrowne</span></span></a>
+        <a href="https://www.pinterest.ca/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on Pinterest (@dwainbrowne)"><img width="24" height="24" src="/assets/images/pinterest.png" alt=""><span class="dm-footer-social-label">Pinterest <span>@dwainbrowne</span></span></a>
+      </div>
+    </div>
+    <nav class="dm-footer-cols" aria-label="Footer">
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Explore</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/live">Videos</a></li>
+          <li><a href="/speaking">Speaking</a></li>
+          <li><a href="/press-kit">Press Kit</a></li>
+          <li><a href="/one-sheet">One Sheet</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Companies</p>
+        <ul>
+          <li><a href="/companies">All companies</a></li>
+          <li><a href="/snapsuite">SnapSuite</a></li>
+          <li><a href="/leadscore">LeadScore</a></li>
+          <li><a href="/affordly">Affordly</a></li>
+          <li><a href="/vibe-code-to-profit">VibeCode 2 Profit</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Learn</p>
+        <ul>
+          <li><a href="/links">Start an AI business</a></li>
+          <li><a href="/free-course">Free course</a></li>
+          <li><a href="/free-community">Free community</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/weekly-live">Weekly live</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Work with Dwain</p>
+        <ul>
+          <li><a href="/consultation/">Consult</a></li>
+          <li><a href="/strategy-call">Strategy call</a></li>
+          <li><a href="/connect">Connect</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group dm-footer-group-wide">
+        <p class="dm-footer-heading">Blog</p>
+        <ul>
+          <li><a href="/blog/gpt-5-vs-claude-4-dotnet-test">I gave GPT-5 and Claude 4 the same loose prompt on a real .NET app</a></li>
+          <li><a href="/blog/cloudflare-tutorial-how-web-request-flows">Loading a website comes down to fetching a file from someone else&#x27;s computer</a></li>
+          <li><a href="/blog/being-an-entrepreneur">In 2016 I told a Toastmasters club that every entrepreneur starts by sizing up their own risk</a></li>
+          <li><a href="/blog/is-cloudflare-the-best-choice-in-2026">Cloudflare&#x27;s $5 plan held up when every free tier I compared jumped</a></li>
+          <li><a href="/blog/vibe-coding-cloudflare-building-meeting-manager">I pushed the meeting manager to Cloudflare with a public repo and a webhook buffer</a></li>
+          <li><a href="/blog">All posts</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="dm-footer-legal">&copy; Copyright 2026 <span>Dwain Browne</span>. All rights reserved.</p>
+  </footer>
+<div class="page-shell"><p><a href="/privacy">Privacy</a> · <button class="db-button" type="button" data-dm-cookie-choices>Cookie choices</button></p></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/site.js"></script>
+<script id="dm-analytics-config" type="application/json">{"providers":{"ga4":"G-SN2LKLC5TK","clarity":"zfniq3jdna"},"page":"/blog/gpt-5-vs-claude-4-dotnet-test","paths":["/","/about","/companies","/snapsuite","/leadscore","/affordly","/speaking","/live","/blog","/blog/vibe-coding-engineering-judgment","/blog/lead-scoring-prioritization","/blog/smallest-system-that-proves-the-point","/blog/read-ai-vs-fireflies-vs-otter","/blog/spec-kit-large-projects","/blog/spec-kit-alternative-large-codebase","/blog/github-copilot-cli-first-look","/blog/prove-the-ai-roi","/blog/cloudflare-30k-saas","/blog/secure-vibe-coded-app-cloudflare","/blog/build-second-brain-codebase","/blog/turning-meeting-transcripts-into-action-items","/blog/building-a-business-on-cloudflare","/blog/2026-entrepreneur-ai-coding-stack","/blog/non-u-s-entrepreneurs-can-start","/blog/5-levels-vibe-coding","/blog/vibe-coding-cloudflare-build-meeting-manager","/blog/lead-scoring-for-builders","/blog/cloudflare-for-non-technical-founders","/blog/antigua-caribbean-need-for-ai","/blog/vibe-coding-guide-beginner-pro","/blog/cloudflare-outage-validate-your-data","/blog/how-to-survive-an-aws-outage-with-cloudflare","/blog/how-startup-funding-works","/blog/how-to-automate-your-meeting-notes-from-read-ai-to-notion-part-1","/blog/vibe-coding-production-apps","/blog/200-000-lines-of-code-in-just-30-days-part-1","/blog/how-i-became-an-entrepreneur-my-story","/blog/what-is-the-internet-teach-my-mom","/blog/what-is-a-browser-teach-my-mom","/blog/how-do-i-search-the-internet-teach-my-mom","/blog/what-can-i-do-on-the-internet-teach-my-mom","/blog/what-is-an-email-teach-my-mom","/blog/how-to-access-my-email-teach-my-mom","/blog/why-do-i-have-to-login","/blog/women-leaders-toastmaster-international-contest","/blog/harder-than-you-think-keep-pushing","/blog/fable-5-here-now-beginners-need","/blog/t3-code-first-impressions","/blog/rewriting-my-startup-200-000-lines-of-code-in-30-days-part-2","/blog/cloudflare-tutorial-how-the-internet-actually-works","/blog/cloudflare-tutorial-when-your-app-needs-a-background-job","/blog/cut-your-database-costs-with-cloudflare-kv","/blog/ai-for-business-owners-antigua-seminar","/blog/vibe-coding-limits-killing-workflow","/blog/vibe-coding-live-qa-2026-03-06","/blog/why-cloudflare-in-2025-a-developer-entrepreneur-s-take-not-s","/blog/cloudflare-containers-explained-deploy-your-first-app-in-minutes","/blog/things-will-get-messy","/blog/vibe-coding-cloudflare-building-meeting-manager","/blog/is-cloudflare-the-best-choice-in-2026","/blog/being-an-entrepreneur","/blog/cloudflare-tutorial-how-web-request-flows","/blog/gpt-5-vs-claude-4-dotnet-test","/community","/vibe-code-to-profit","/connect","/speaking-trade-operations","/speaking-sales","/speaking-ai-operations","/speaking-vibe-code-to-profit","/press-kit","/one-sheet","/lives","/404.html","/consultation/","/privacy","/links","/free-community","/free-course","/solo-entrepreneur","/scaling-entrepreneur","/strategy-call","/weekly-live"],"anchors":["primary-menu","author-blurb"],"videos":[]}</script>
+    <script src="/assets/js/analytics.js"></script>
+</body>
+</html>
