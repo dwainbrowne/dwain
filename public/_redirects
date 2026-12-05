@@ -28,6 +28,6 @@
 /booking /meet 301
 /videos /live 301
 /videos.html /live 301
-/courses /links 302
-/course /links 302
+/course /courses 302
+/course/ /courses 302
 /404 /does-not-exist 302

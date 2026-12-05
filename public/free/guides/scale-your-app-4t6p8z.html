@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Scale your app: free starter guide | Dwain Browne</title>
+  <meta name="description" content="Measure latency, errors and cost per task, find the real bottleneck, then fix it with caching, a queue or better routing. A starter checklist, not a shopping list.">
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700|Poppins:400,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+</head>
+<body>
+  <main class="g">
+    <header class="g-top">
+      <p class="g-brand"><img src="../../assets/images/logo.png" alt="" width="28" height="28"> dwain.me <span>Free starter guide 05</span></p>
+      <h1>Scale your app</h1>
+      <p class="g-sum">Measure latency, errors and cost per task, find the real bottleneck, then fix it with caching, a queue or better routing. A starter checklist, not a shopping list.</p>
+      <dl class="g-facts">
+        <div><dt>Outcome</dt><dd>A baseline for your app's main task (p95 latency, error rate, cost per task), the one bottleneck named, one fix shipped, and a before and after you can show.</dd></div>
+        <div><dt>Who it's for</dt><dd>Founders and developers with an app people use, where things are getting slow, flaky or expensive.</dd></div>
+        <div><dt>Time</dt><dd>One week to measure, one to fix and compare.</dd></div>
+      </dl>
+    </header>
+
+    <section class="g-sec">
+      <h2>Steps</h2>
+      <ol class="g-steps">
+        <li><span class="g-n">1</span><div><h3>Name the task you're scaling</h3><p>Pick the one thing users do that matters most, like generate a quote, send a job report, or score a lead. You'll measure everything per task, not per server.</p></div></li>
+        <li><span class="g-n">2</span><div><h3>Measure latency</h3><p>Log the start and end of the task and the steps inside it. Look at p50 (a normal request) and p95 (the slow ones your users complain about). Averages hide the pain. On Cloudflare, turn on Workers logs and observability: <a href="https://developers.cloudflare.com/workers/observability/">Workers observability</a>.</p></div></li>
+        <li><span class="g-n">3</span><div><h3>Measure errors</h3><p>Count failed tasks out of total tasks, per day. Then group the failures by cause: your bug, bad input, a timeout, or a service you call. The biggest group goes first.</p></div></li>
+        <li><span class="g-n">4</span><div><h3>Measure cost per task</h3><p>Add up last month's bills for everything the task touches (hosting, database, storage, AI tokens, third-party APIs) and divide by the number of tasks. If one task costs more than you charge for it, that's your bottleneck, whatever the latency says.</p></div></li>
+        <li><span class="g-n">5</span><div><h3>Trace one slow request end to end</h3><p>Take one slow request and write down where the time went: database, an external API, an AI call, a big file, or waiting on something that could happen later. Fix the biggest number. Don't guess; measure.</p></div></li>
+        <li><span class="g-n">6</span><div><h3>Match the fix to the bottleneck</h3><p>Three fixes cover most cases. Use the one that matches what you measured.</p><ul><li>The same data is read over and over: cache it, with a clear expiry and a rule for when it must refresh. My walkthrough: <a href="https://dwain.me/blog/cut-your-database-costs-with-cloudflare-kv">cut your database costs with Cloudflare KV</a>.</li><li>The user waits for work they don't need to watch (emails, PDFs, imports, AI summaries): put it on a queue, answer right away, and show its status. Make each job safe to retry. My walkthrough: <a href="https://dwain.me/blog/cloudflare-tutorial-when-your-app-needs-a-background-job">when your app needs a background job</a>.</li><li>Expensive or slow calls go to the wrong place: route better. Send simple requests to a cheaper path (a cached answer, a smaller AI model), keep data near the code that reads it, and batch many small calls into one.</li><li>Database first aid: add an index for the slow query, select only the columns you need, page long lists, and don't run one query per row.</li></ul></div></li>
+        <li><span class="g-n">7</span><div><h3>Ship one change and compare</h3><p>Change one thing, measure for a few days, and compare to your baseline. If it's not better, roll it back. Two changes at once means you won't know which one worked.</p></div></li>
+        <li><span class="g-n">8</span><div><h3>Set guardrails</h3><p>Alert on error rate and p95 for your main task. Set a spending alert with every provider that bills you by usage. Test with more traffic than you expect before a launch or a big customer goes live.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="g-sec g-keep">
+      <h2>Checklist</h2>
+      <ul class="g-check">
+        <li><span class="g-box" aria-hidden="true"></span>I named the one task I'm scaling</li>
+        <li><span class="g-box" aria-hidden="true"></span>I have p50 and p95 latency for it</li>
+        <li><span class="g-box" aria-hidden="true"></span>I have its error rate, grouped by cause</li>
+        <li><span class="g-box" aria-hidden="true"></span>I know its cost per task, including AI tokens</li>
+        <li><span class="g-box" aria-hidden="true"></span>I traced one slow request end to end</li>
+        <li><span class="g-box" aria-hidden="true"></span>I picked one fix that matches what I measured</li>
+        <li><span class="g-box" aria-hidden="true"></span>I shipped it and compared to the baseline</li>
+        <li><span class="g-box" aria-hidden="true"></span>Alerts are on for errors, p95 and spending</li>
+      </ul>
+    </section>
+
+    <section class="g-sec">
+      <h2>Template</h2>
+      <section class="g-tpl">
+        <h3>Baseline sheet</h3>
+        <p>Fill in one row per route or step, before and after each change.</p>
+        <table class="g-grid">
+          <thead><tr><th scope="col">Route or step</th><th scope="col">Tasks per day</th><th scope="col">p50 (ms)</th><th scope="col">p95 (ms)</th><th scope="col">Error rate</th><th scope="col">Cost per day</th><th scope="col">Cost per task</th></tr></thead>
+          <tbody>
+            <tr class="g-ex"><td>POST /reports (example)</td><td>1,200</td><td>380</td><td>2,900</td><td>1.8%</td><td>$4.10</td><td>$0.0034</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section class="g-sec g-keep">
+      <h2>Beginner examples</h2>
+      <p class="g-small">Illustrations to show the idea, not real customers.</p>
+      <div class="g-example"><h3>Job reports that timed out</h3><p>A field service app built a PDF while the technician waited, and p95 hit 9 seconds on bad mobile signal. Moving the PDF to a queue let the app answer at once and send the link when it was ready.</p></div>
+      <div class="g-example"><h3>A booking page hitting the database on every view</h3><p>Available time slots were read from the database for every visitor. Caching them for 60 seconds cut database reads sharply, and nobody noticed the delay.</p></div>
+    </section>
+
+    <section class="g-next g-keep">
+      <h2>Your one next action</h2>
+      <p>Pick your one task and write down today's p95, error rate and cost per task.</p>
+    </section>
+
+    <section class="g-sec g-keep">
+      <h2>Free links</h2>
+      <ul class="g-links">
+        <li><a href="https://dwain.me/free">More free starter guides: dwain.me/free</a></li>
+        <li><a href="https://dwain.me/free-course">Cloudflare Free Course</a></li>
+        <li><a href="https://dwain.me/live">Live builds and videos</a></li>
+        <li><a href="https://www.youtube.com/@dwainbrowne">YouTube: @dwainbrowne</a></li>
+      </ul>
+    </section>
+
+    <p class="g-disclaimer">Numbers in the examples and the baseline sheet are illustrations, not benchmarks.</p>
+    <footer class="g-foot">Dwain Browne, dwain.me. Updated December 5, 2026. Free to use and share.</footer>
+  </main>
+</body>
+</html>

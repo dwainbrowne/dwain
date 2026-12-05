@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Build your first app: free starter guide | Dwain Browne</title>
+  <meta name="description" content="Pick one problem, follow the free Cloudflare lessons in order, build a tiny first version, put it on the internet and get feedback from real people.">
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700|Poppins:400,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+</head>
+<body>
+  <main class="g">
+    <header class="g-top">
+      <p class="g-brand"><img src="../../assets/images/logo.png" alt="" width="28" height="28"> dwain.me <span>Free starter guide 02</span></p>
+      <h1>Build your first app</h1>
+      <p class="g-sum">Pick one problem, follow the free Cloudflare lessons in order, build a tiny first version, put it on the internet and get feedback from real people.</p>
+      <dl class="g-facts">
+        <div><dt>Outcome</dt><dd>A tiny working app on a real web address, used by at least three people who have the problem, and a written list of what to fix next.</dd></div>
+        <div><dt>Who it's for</dt><dd>Anyone starting from zero: no coding background needed. You'll use AI to help write the code, and you'll learn enough to understand what it wrote.</dd></div>
+        <div><dt>Time</dt><dd>Two to four weekends for the lessons and version one.</dd></div>
+      </dl>
+    </header>
+
+    <section class="g-sec">
+      <h2>Steps</h2>
+      <ol class="g-steps">
+        <li><span class="g-n">1</span><div><h3>Pick one problem for one person</h3><p>Not an app idea. A problem. Pick one person you can talk to this week and one task that annoys them. The smaller, the better.</p><p>Fill in this sentence: When [person] needs to [task], they currently [workaround], which costs them [time or money]. My app lets them [one action].</p></div></li>
+        <li><span class="g-n">2</span><div><h3>Cut it down to one screen</h3><p>Version one does one thing. Write down what's in and what's out.</p><ul><li>In: one screen, one action, one thing saved.</li><li>Out for now: logins, payments, settings, an admin panel, a mobile app, dark mode.</li><li>If you can't explain version one in two sentences, cut more.</li></ul></div></li>
+        <li><span class="g-n">3</span><div><h3>Follow the free lessons in order</h3><p>Start my free Cloudflare course: <a href="https://dwain.me/free-course">dwain.me/free-course</a>. Watch the lessons in the order the page lists them and build along. Don't skip the foundations; they're why your app will work when people use it.</p><ul><li>If terms like DNS, server or request are new: <a href="https://dwain.me/blog/cloudflare-tutorial-how-the-internet-actually-works">how the internet actually works</a>.</li><li>Foundations 101 (the prerequisite): how a web request flows, SSR vs SPA, databases, stateful vs stateless.</li><li>Essentials 101: from zero to your first SaaS.</li></ul></div></li>
+        <li><span class="g-n">4</span><div><h3>Set up free accounts</h3><p>You don't need to buy anything to build version one.</p><ul><li>A free Cloudflare account: <a href="https://dash.cloudflare.com/sign-up">dash.cloudflare.com/sign-up</a>.</li><li>A free GitHub account to keep your code safe: <a href="https://github.com/signup">github.com/signup</a>.</li><li>An AI assistant you already have access to, to write and explain code.</li></ul></div></li>
+        <li><span class="g-n">5</span><div><h3>Build version one with AI, and read what it writes</h3><p>Give the AI the sentence from step 1, the cut list from step 2, and ask for the smallest Cloudflare Worker that does it. Then ask it to explain every file in plain language. If you can't explain a file, you don't own it yet.</p><p>Work in small steps: one change, run it, check it, save it to GitHub. When something breaks, paste the exact error back to the AI.</p></div></li>
+        <li><span class="g-n">6</span><div><h3>Put it on the internet</h3><p>Deploy to Cloudflare so it has a real address. Cloudflare's own walkthrough: <a href="https://developers.cloudflare.com/workers/get-started/guide/">Workers: get started</a>. Open the address on your phone. If it works there, it's live.</p></div></li>
+        <li><span class="g-n">7</span><div><h3>Get feedback from three real people</h3><p>Send the link to three people who have the problem. Better: sit with them while they use it and keep quiet.</p><ul><li>Ask: what were you trying to do? Where did you get stuck? Would you use this next week?</li><li>Write down what they did, not what they said they'd do.</li><li>Ask one last question: what would make this worth paying for?</li></ul></div></li>
+        <li><span class="g-n">8</span><div><h3>Decide the next change</h3><p>Pick the one thing that stopped people most, fix only that, and send it back to the same three people. Repeat weekly. That loop is the whole job.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="g-sec g-keep">
+      <h2>Checklist</h2>
+      <ul class="g-check">
+        <li><span class="g-box" aria-hidden="true"></span>I wrote the one-problem sentence</li>
+        <li><span class="g-box" aria-hidden="true"></span>I wrote what's in and out of version one</li>
+        <li><span class="g-box" aria-hidden="true"></span>I watched the free course lessons in order</li>
+        <li><span class="g-box" aria-hidden="true"></span>I have free Cloudflare and GitHub accounts</li>
+        <li><span class="g-box" aria-hidden="true"></span>Version one runs on a real web address</li>
+        <li><span class="g-box" aria-hidden="true"></span>I can explain every file in plain language</li>
+        <li><span class="g-box" aria-hidden="true"></span>Three people with the problem used it</li>
+        <li><span class="g-box" aria-hidden="true"></span>I wrote down the next single change</li>
+      </ul>
+    </section>
+
+    <section class="g-sec">
+      <h2>Templates</h2>
+      <section class="g-tpl">
+        <h3>One-page app brief</h3>
+        <p>Fill this in before you write any code. Paste it into your AI assistant as the first message.</p>
+        <table class="g-fill">
+          <tr><th scope="row">The person</th><td></td></tr>
+          <tr><th scope="row">The task that annoys them</th><td></td></tr>
+          <tr><th scope="row">What they do today instead</th><td></td></tr>
+          <tr><th scope="row">What it costs them (time or money)</th><td></td></tr>
+          <tr><th scope="row">The one action my app does</th><td></td></tr>
+          <tr><th scope="row">What's saved, and where</th><td></td></tr>
+          <tr><th scope="row">Out of version one</th><td></td></tr>
+          <tr><th scope="row">The three people who will try it</th><td></td></tr>
+        </table>
+      </section>
+      <section class="g-tpl">
+        <h3>Feedback log</h3>
+        <p>One row per person per session.</p>
+        <table class="g-grid">
+          <thead><tr><th scope="col">Date</th><th scope="col">Person</th><th scope="col">What they tried to do</th><th scope="col">Where they got stuck</th><th scope="col">Would they use it next week?</th><th scope="col">Change to make</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </section>
+
+    <section class="g-sec g-keep">
+      <h2>Beginner examples</h2>
+      <p class="g-small">Illustrations to show the idea, not real customers.</p>
+      <div class="g-example"><h3>Job photo report for a pressure washing business</h3><p>One screen: pick the customer, add before and after photos, press send. The owner used to text photos one by one. Version one saved them with the job and made one shareable link.</p></div>
+      <div class="g-example"><h3>Quote follow-up list for a plumber</h3><p>One list of quotes sent in the last 14 days with no answer, each with a call button. No login, no payments. The plumber used it every Monday morning.</p></div>
+    </section>
+
+    <section class="g-next g-keep">
+      <h2>Your one next action</h2>
+      <p>Write your one-problem sentence, then watch the first lesson of the free course today.</p>
+    </section>
+
+    <section class="g-sec g-keep">
+      <h2>Free links</h2>
+      <ul class="g-links">
+        <li><a href="https://dwain.me/free">More free starter guides: dwain.me/free</a></li>
+        <li><a href="https://dwain.me/free-course">Cloudflare Free Course</a></li>
+        <li><a href="https://dwain.me/live">Live builds and videos</a></li>
+        <li><a href="https://www.youtube.com/@dwainbrowne">YouTube: @dwainbrowne</a></li>
+      </ul>
+    </section>
+
+    <footer class="g-foot">Dwain Browne, dwain.me. Updated December 5, 2026. Free to use and share.</footer>
+  </main>
+</body>
+</html>

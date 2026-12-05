@@ -567,7 +567,7 @@ html:has(.dm-header) {
 	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	align-items: center;
 	justify-content: center;
-	gap: 24px;
+	gap: 20px; /* Dwain 5-Dec: 10 menu items (Free Resources added) */
 	margin: 0;
 	padding: 13px max(36px, calc((100% - 1120px) / 2));
 	border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -608,7 +608,7 @@ html:has(.dm-header) {
 	display: flex;
 	flex-wrap: nowrap;
 	justify-content: center;
-	gap: 17px;
+	gap: 12px;
 	grid-row: 1;
 	grid-column: 2;
 	margin: 0;
@@ -616,9 +616,9 @@ html:has(.dm-header) {
 
 .dm-header .page-nav-links a {
 	font-family: Poppins, sans-serif;
-	font-size: 12px;
+	font-size: 11.5px;
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	white-space: nowrap;
 	color: rgba(255, 255, 255, 0.78);
@@ -843,6 +843,8 @@ html:has(.dm-header) {
 	.dm-header .page-nav-links a {
 		display: block;
 		padding: 14px 0;
+		font-size: 12px;
+		letter-spacing: 0.08em;
 		border-top: 1px solid rgba(255, 255, 255, 0.12);
 		text-align: left;
 	}
@@ -3203,4 +3205,328 @@ html[data-dm-funnel]::-webkit-scrollbar {
 .article-card h3 a:focus-visible {
 	color: #C5283D;
 	text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------
+   /free, /courses and the Speaking "Latest presentation" (Dwain 5-Dec).
+   The site's own colours (#C5283D, #1d1917, #4f4945), Poppins / Playfair
+   Display, the page-card look and the db-button styles. Scoped classes only.
+   ------------------------------------------------------------------ */
+.dm-res-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 10px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-family: Poppins, sans-serif;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.dm-res-tag span {
+	letter-spacing: 0.02em;
+	text-transform: none;
+}
+
+.dm-res-tag-free {
+	background: rgba(46, 125, 50, 0.12);
+	color: #1f5e24;
+}
+
+.dm-res-tag-paid {
+	background: rgba(197, 40, 61, 0.1);
+	color: #9b1c2e;
+}
+
+.dm-res-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.dm-res-card > a {
+	margin-top: auto;
+	padding-top: 8px;
+	font-family: Poppins, sans-serif;
+	font-weight: 600;
+	color: #C5283D;
+}
+
+.dm-guides {
+	display: grid;
+	gap: 18px;
+	margin-top: 24px;
+}
+
+.dm-guide {
+	padding: 28px;
+	border: 1px solid rgba(38, 31, 27, 0.12);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.62);
+	scroll-margin-top: calc(var(--dm-header-h, 64px) + 24px);
+}
+
+.dm-guide-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 18px;
+	margin-bottom: 8px;
+}
+
+.dm-guide-num {
+	flex: none;
+	font-family: 'Playfair Display', serif;
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 1;
+	color: #C5283D;
+}
+
+.dm-guide h3 {
+	margin: 0;
+	font-family: Poppins, sans-serif;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #1d1917;
+}
+
+.dm-guide p {
+	font-family: Poppins, sans-serif;
+	font-size: 15px;
+	line-height: 1.7;
+	color: #4f4945;
+}
+
+.dm-guide .dm-guide-outcome strong {
+	color: #1d1917;
+}
+
+.dm-guide .dm-guide-meta {
+	font-size: 13px;
+}
+
+/* db-button sets display, which beats the hidden attribute; JS toggles hidden. */
+.dm-guide [hidden] {
+	display: none !important;
+}
+
+.dm-guide-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.dm-guide-form {
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px solid rgba(38, 31, 27, 0.12);
+}
+
+.dm-guide-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 14px;
+}
+
+.dm-guide-field label {
+	display: block;
+	margin-bottom: 6px;
+	font-family: Poppins, sans-serif;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d1917;
+}
+
+.dm-guide-field input {
+	width: 100%;
+	min-height: 46px;
+	padding: 10px 12px;
+	border: 1px solid rgba(38, 31, 27, 0.28);
+	border-radius: 6px;
+	background: #fff;
+	font-family: Poppins, sans-serif;
+	font-size: 16px;
+	color: #1d1917;
+}
+
+.dm-guide-field input:focus {
+	border-color: #C5283D;
+	outline: 2px solid rgba(197, 40, 61, 0.25);
+	outline-offset: 1px;
+}
+
+.dm-guide-field input[aria-invalid="true"] {
+	border-color: #C5283D;
+}
+
+.dm-guide .dm-guide-err,
+.dm-guide .dm-guide-status {
+	margin: 6px 0 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: #9b1c2e;
+}
+
+.dm-guide .dm-guide-status {
+	margin-top: 12px;
+	padding: 10px 12px;
+	border-radius: 6px;
+	background: rgba(197, 40, 61, 0.08);
+}
+
+.dm-guide .dm-guide-note,
+.content-section .dm-guide-note {
+	margin-top: 12px;
+	font-size: 13px;
+}
+
+.dm-guide .dm-guide-note a {
+	color: #C5283D;
+	font-weight: 600;
+}
+
+/* /courses hero card: a white, underlined link on the dark photo. */
+.dm-courses-note a {
+	color: #fff;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.dm-guide-submit[disabled] {
+	opacity: 0.7;
+	cursor: progress;
+}
+
+.dm-guide-hp {
+	position: absolute;
+	left: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.dm-guide-done {
+	margin-top: 18px;
+	padding: 18px;
+	border-radius: 8px;
+	background: rgba(46, 125, 50, 0.08);
+	outline: 0;
+}
+
+.dm-guide .dm-guide-done-title {
+	margin: 0;
+	font-weight: 700;
+	color: #1f5e24;
+}
+
+.dm-guide-extras {
+	margin: 12px 0 0;
+	padding-left: 18px;
+	font-family: Poppins, sans-serif;
+	font-size: 14px;
+}
+
+.dm-guide-extras a {
+	color: #C5283D;
+	font-weight: 600;
+}
+
+@media only screen and (max-width: 640px) {
+	.dm-guide {
+		padding: 20px;
+	}
+
+	.dm-guide-fields {
+		grid-template-columns: 1fr;
+	}
+
+	.dm-guide-num {
+		font-size: 30px;
+	}
+
+	.dm-guide h3 {
+		font-size: 19px;
+	}
+
+	.dm-guide-actions .db-button {
+		width: 100%;
+	}
+}
+
+/* Speaking: the latest presentation, right after the hero. */
+.dm-latest {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	gap: 28px;
+	align-items: center;
+}
+
+.dm-latest-thumb {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: 8px;
+	aspect-ratio: 16 / 9;
+	background: #1d1917;
+}
+
+.dm-latest-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0.92;
+	transition: opacity 0.2s ease;
+}
+
+.dm-latest-thumb:hover img,
+.dm-latest-thumb:focus img {
+	opacity: 1;
+}
+
+.dm-latest-play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 68px;
+	height: 68px;
+	margin: -34px 0 0 -34px;
+	border-radius: 50%;
+	background: #C5283D;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.dm-latest-play:after {
+	content: "";
+	position: absolute;
+	top: 22px;
+	left: 27px;
+	border-style: solid;
+	border-width: 12px 0 12px 19px;
+	border-color: transparent transparent transparent #fff;
+}
+
+.dm-latest h3 {
+	margin: 6px 0 12px;
+	font-family: Poppins, sans-serif;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #1d1917;
+}
+
+.dm-latest .button-row {
+	margin-top: 18px;
+}
+
+@media only screen and (max-width: 900px) {
+	.dm-latest {
+		grid-template-columns: 1fr;
+	}
 }

@@ -1,2 +1,6 @@
 /sponsors/*
   X-Robots-Tag: noindex
+
+/free/guides/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=3600
