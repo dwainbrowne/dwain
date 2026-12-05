@@ -3208,7 +3208,7 @@ html[data-dm-funnel]::-webkit-scrollbar {
 }
 
 /* ------------------------------------------------------------------
-   /free, /courses and the Speaking "Latest presentation" (Dwain 5-Dec).
+   /resources forms, /courses and the Speaking "Latest presentation" (Dwain 5-Dec).
    The site's own colours (#C5283D, #1d1917, #4f4945), Poppins / Playfair
    Display, the page-card look and the db-button styles. Scoped classes only.
    ------------------------------------------------------------------ */
@@ -3242,6 +3242,21 @@ html[data-dm-funnel]::-webkit-scrollbar {
 	color: #9b1c2e;
 }
 
+.dm-guide {
+	padding: 28px;
+	border: 1px solid rgba(38, 31, 27, 0.12);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.62);
+	scroll-margin-top: calc(var(--dm-header-h, 64px) + 24px);
+}
+
+.dm-guide p {
+	font-family: Poppins, sans-serif;
+	font-size: 15px;
+	line-height: 1.7;
+	color: #4f4945;
+}
+
 .dm-res-card {
 	display: flex;
 	flex-direction: column;
@@ -3253,60 +3268,6 @@ html[data-dm-funnel]::-webkit-scrollbar {
 	font-family: Poppins, sans-serif;
 	font-weight: 600;
 	color: #C5283D;
-}
-
-.dm-guides {
-	display: grid;
-	gap: 18px;
-	margin-top: 24px;
-}
-
-.dm-guide {
-	padding: 28px;
-	border: 1px solid rgba(38, 31, 27, 0.12);
-	border-radius: 8px;
-	background: rgba(255, 255, 255, 0.62);
-	scroll-margin-top: calc(var(--dm-header-h, 64px) + 24px);
-}
-
-.dm-guide-head {
-	display: flex;
-	align-items: flex-start;
-	gap: 18px;
-	margin-bottom: 8px;
-}
-
-.dm-guide-num {
-	flex: none;
-	font-family: 'Playfair Display', serif;
-	font-size: 40px;
-	font-weight: 700;
-	line-height: 1;
-	color: #C5283D;
-}
-
-.dm-guide h3 {
-	margin: 0;
-	font-family: Poppins, sans-serif;
-	font-size: 22px;
-	font-weight: 700;
-	line-height: 1.3;
-	color: #1d1917;
-}
-
-.dm-guide p {
-	font-family: Poppins, sans-serif;
-	font-size: 15px;
-	line-height: 1.7;
-	color: #4f4945;
-}
-
-.dm-guide .dm-guide-outcome strong {
-	color: #1d1917;
-}
-
-.dm-guide .dm-guide-meta {
-	font-size: 13px;
 }
 
 /* db-button sets display, which beats the hidden attribute; JS toggles hidden. */
@@ -3447,16 +3408,756 @@ html[data-dm-funnel]::-webkit-scrollbar {
 		grid-template-columns: 1fr;
 	}
 
-	.dm-guide-num {
-		font-size: 30px;
-	}
-
-	.dm-guide h3 {
-		font-size: 19px;
-	}
-
 	.dm-guide-actions .db-button {
 		width: 100%;
+	}
+}
+
+/* ------------------------------------------------------------------
+   /resources and /resources/<guide> (Dwain 5-Dec, round 2): big cards, two
+   per row, with icons; Free resources and Paid resources; a page per guide
+   with a 16:9 video slot at the top. Lucide icons inline (site/icons.ts).
+   ------------------------------------------------------------------ */
+.dm-icon {
+	display: inline-block;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	vertical-align: middle;
+}
+
+.dm-icon-sm {
+	width: 17px;
+	height: 17px;
+}
+
+/* Section heading: icon tile, kicker, big title, lede. */
+.dm-rsec-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+	margin-bottom: 36px;
+}
+
+.dm-rsec-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	margin-top: 6px;
+	border-radius: 16px;
+	background: #1d1917;
+	color: #fff;
+}
+
+.dm-rsec-icon .dm-icon {
+	width: 28px;
+	height: 28px;
+}
+
+.dm-rsec-kicker {
+	margin: 0 0 6px;
+	font-family: Poppins, sans-serif;
+	font-size: 13px !important;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #C5283D !important;
+}
+
+.content-section .dm-rsec-head h2 {
+	margin: 0 0 12px;
+	font-size: 52px;
+	line-height: 1.05;
+}
+
+.dm-rsec-head .page-lede {
+	max-width: 680px;
+	margin: 0;
+	font-size: 18px;
+}
+
+/* The card grid: two per row on desktop, one on phones. */
+.dm-rgrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.dm-rc {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 34px;
+	border: 1px solid rgba(38, 31, 27, 0.1);
+	border-radius: 18px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(31, 24, 20, 0.04), 0 14px 34px rgba(31, 24, 20, 0.06);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	scroll-margin-top: calc(var(--dm-header-h, 64px) + 24px);
+}
+
+.dm-rc:hover,
+.dm-rc:focus-within {
+	transform: translateY(-3px);
+	border-color: rgba(197, 40, 61, 0.35);
+	box-shadow: 0 1px 2px rgba(31, 24, 20, 0.05), 0 22px 44px rgba(31, 24, 20, 0.12);
+}
+
+.dm-rc-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 22px;
+}
+
+.dm-rc-top .dm-res-tag {
+	margin: 0;
+}
+
+.dm-rc-icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 18px;
+	background: rgba(197, 40, 61, 0.1);
+	color: #C5283D;
+}
+
+.dm-rc-icon .dm-icon {
+	width: 30px;
+	height: 30px;
+}
+
+.dm-rc-paid .dm-rc-icon {
+	background: #1d1917;
+	color: #fff;
+}
+
+.dm-rc-icon-light {
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+.dm-rc h3 {
+	margin: 0 0 12px;
+	font-family: 'Playfair Display', serif;
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #1d1917;
+}
+
+.dm-rc-link {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card is the link. */
+.dm-rc-link:after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 18px;
+}
+
+.dm-rc-link:focus-visible {
+	outline: 0;
+}
+
+.dm-rc:focus-within {
+	outline: 3px solid rgba(197, 40, 61, 0.45);
+	outline-offset: 3px;
+}
+
+.content-section .dm-rc .dm-rc-text {
+	margin: 0 0 18px;
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+.dm-rc-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 18px;
+	margin: 0 0 22px;
+	padding: 0;
+	list-style: none;
+	font-family: Poppins, sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	color: #4f4945;
+}
+
+.dm-rc-meta li {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.dm-rc-meta .dm-icon {
+	color: #C5283D;
+}
+
+.content-section .dm-rc .dm-rc-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: auto 0 0;
+	padding-top: 6px;
+	font-size: 15px;
+	font-weight: 700;
+	color: #C5283D;
+}
+
+.dm-rc-cta .dm-icon {
+	transition: transform 0.2s ease;
+}
+
+.dm-rc:hover .dm-rc-cta .dm-icon {
+	transform: translateX(4px);
+}
+
+/* The free videos band under the free cards. */
+.dm-rband {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 26px;
+	align-items: center;
+	margin-top: 24px;
+	padding: 34px;
+	border-radius: 18px;
+	background: radial-gradient(circle at 12% 0%, rgba(197, 40, 61, 0.35), transparent 55%), #1d1917;
+	color: #fff;
+}
+
+.dm-rband h3 {
+	margin: 0 0 8px;
+	font-family: 'Playfair Display', serif;
+	font-size: 30px;
+	line-height: 1.15;
+	color: #fff;
+}
+
+.content-section .dm-rband p {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.dm-rband .dm-res-tag-free {
+	margin-bottom: 12px;
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+}
+
+.dm-rband-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.dm-rband .db-button.secondary {
+	border-color: rgba(255, 255, 255, 0.58);
+	color: #fff;
+}
+
+.dm-rband .db-button.secondary:hover,
+.dm-rband .db-button.secondary:focus {
+	background: #fff;
+	color: #1d1917;
+}
+
+/* Guide page hero: dark, full width, text left and the video slot right. */
+.dm-rhero {
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+	padding: 132px max(34px, calc((100vw - 1120px) / 2)) 72px;
+	background: radial-gradient(circle at 85% 10%, rgba(197, 40, 61, 0.32), transparent 50%), linear-gradient(180deg, #120f0e, #1d1917);
+	color: #fff;
+}
+
+.dm-crumbs {
+	margin-bottom: 28px;
+	font-family: Poppins, sans-serif;
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.dm-crumbs a {
+	color: rgba(255, 255, 255, 0.85);
+	font-weight: 600;
+}
+
+.dm-rhero-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+	gap: 56px;
+	align-items: center;
+}
+
+.dm-rhero .dm-rc-top {
+	justify-content: flex-start;
+}
+
+.dm-rhero .dm-rc-icon {
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+
+.dm-rhero .dm-res-tag-free {
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+}
+
+.dm-rhero h1 {
+	margin: 0 0 18px;
+	font-family: 'Playfair Display', serif;
+	font-size: 58px;
+	font-weight: 700;
+	line-height: 1.04;
+	color: #fff;
+	text-wrap: balance;
+}
+
+.dm-rhero-sum {
+	margin: 0 0 20px;
+	font-family: Poppins, sans-serif;
+	font-size: 18px;
+	line-height: 1.65;
+	color: rgba(255, 255, 255, 0.84);
+}
+
+.dm-rhero .dm-rc-meta {
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.dm-rhero .dm-rc-meta .dm-icon {
+	color: #ff8a97;
+}
+
+.dm-rhero .button-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.dm-rhero .db-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.dm-rhero .db-button.secondary {
+	border-color: rgba(255, 255, 255, 0.58);
+	color: #fff;
+}
+
+.dm-rhero .db-button.secondary:hover,
+.dm-rhero .db-button.secondary:focus {
+	background: #fff;
+	color: #1d1917;
+}
+
+/* The 16:9 media slot: video (click to play) or a cover until there is one. */
+.dm-rmedia {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border: 0;
+	border-radius: 18px;
+	background: #2a2421 center / cover no-repeat;
+	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.dm-rmedia-yt {
+	cursor: pointer;
+	padding: 0;
+}
+
+.dm-rmedia-play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 84px;
+	height: 84px;
+	margin: -42px 0 0 -42px;
+	border-radius: 50%;
+	background: #C5283D;
+	color: #fff;
+	box-shadow: 0 10px 30px rgba(197, 40, 61, 0.5);
+	transition: transform 0.2s ease;
+}
+
+.dm-rmedia-yt:hover .dm-rmedia-play {
+	transform: scale(1.08);
+}
+
+.dm-rmedia-play .dm-icon {
+	width: 34px;
+	height: 34px;
+	margin-left: 4px;
+	fill: currentColor;
+}
+
+.dm-rmedia-playing iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.dm-rmedia-cover {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding: 34px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: radial-gradient(circle at 20% 15%, rgba(197, 40, 61, 0.55), transparent 55%), linear-gradient(135deg, #2b2320, #161211);
+}
+
+.dm-rmedia-icon {
+	position: absolute;
+	top: 30px;
+	right: 30px;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.dm-rmedia-icon .dm-icon {
+	width: 72px;
+	height: 72px;
+	stroke-width: 1.4;
+}
+
+.dm-rmedia-cover p {
+	margin: 0;
+	font-family: Poppins, sans-serif;
+}
+
+.dm-rmedia-cover .dm-rmedia-kicker {
+	margin-bottom: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #ff8a97;
+}
+
+.dm-rmedia-cover .dm-rmedia-title {
+	margin-bottom: 10px;
+	font-family: 'Playfair Display', serif;
+	font-size: 34px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: #fff;
+}
+
+.dm-rmedia-cover .dm-rmedia-sub {
+	font-size: 14px;
+	color: rgba(255, 255, 255, 0.72);
+}
+
+/* Outcome, who it's for, time. */
+.dm-rfacts {
+	display: grid;
+	grid-template-columns: 1.4fr 1fr 1fr;
+	gap: 20px;
+}
+
+.dm-rfact {
+	padding: 30px;
+	border: 1px solid rgba(38, 31, 27, 0.1);
+	border-radius: 18px;
+	background: #fff;
+}
+
+.dm-rfact-main {
+	border-color: transparent;
+	background: #C5283D;
+	color: #fff;
+}
+
+.dm-rfact .dm-rfact-icon {
+	width: 30px;
+	height: 30px;
+	margin-bottom: 14px;
+	color: #C5283D;
+}
+
+.dm-rfact-main .dm-rfact-icon {
+	color: #fff;
+}
+
+.content-section .dm-rfact h2 {
+	margin: 0 0 8px;
+	font-family: Poppins, sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #C5283D;
+}
+
+.content-section .dm-rfact-main h2 {
+	color: rgba(255, 255, 255, 0.85);
+}
+
+.content-section .dm-rfact p {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.6;
+	color: #1d1917;
+}
+
+.content-section .dm-rfact-main p {
+	font-family: 'Playfair Display', serif;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #fff;
+}
+
+/* What's inside: numbered step titles, two columns. */
+.dm-rsteps {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: none;
+}
+
+.dm-rsteps li {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 18px 20px;
+	border: 1px solid rgba(38, 31, 27, 0.1);
+	border-radius: 14px;
+	background: #fff;
+	font-family: Poppins, sans-serif;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #1d1917;
+}
+
+.dm-rsteps-n {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: #1d1917;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+/* Get the guide: dark panel, form card on the right. */
+.dm-rget {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	gap: 40px;
+	align-items: center;
+	padding: 48px;
+	border-radius: 22px;
+	background: radial-gradient(circle at 0% 0%, rgba(197, 40, 61, 0.4), transparent 55%), #1d1917;
+	color: #fff;
+	scroll-margin-top: calc(var(--dm-header-h, 64px) + 24px);
+}
+
+.dm-rget .dm-rc-icon {
+	margin-bottom: 18px;
+}
+
+.content-section .dm-rget h2 {
+	margin: 0 0 12px;
+	font-size: 44px;
+	line-height: 1.08;
+	color: #fff;
+}
+
+.content-section .dm-rget-text p {
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.dm-rget-list {
+	display: grid;
+	gap: 10px;
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+	font-family: Poppins, sans-serif;
+	font-size: 15px;
+	color: #fff;
+}
+
+.dm-rget-list li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.dm-rget-list .dm-icon {
+	color: #7fd48a;
+}
+
+.dm-rget .dm-guide {
+	padding: 30px;
+	border: 0;
+	border-radius: 16px;
+	background: #fff;
+	color: #4f4945;
+}
+
+.dm-rget .dm-guide-form {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.dm-rget .dm-guide-submit,
+.dm-rget .dm-guide-done-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.dm-rget .dm-guide-submit {
+	width: 100%;
+	justify-content: center;
+}
+
+.dm-rget .dm-guide-done {
+	margin-top: 0;
+}
+
+.dm-rall {
+	margin-top: 28px;
+	text-align: center;
+}
+
+.dm-rall a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: Poppins, sans-serif;
+	font-weight: 700;
+	color: #C5283D;
+}
+
+@media only screen and (max-width: 991px) {
+	.dm-rhero-grid,
+	.dm-rget {
+		grid-template-columns: 1fr;
+	}
+
+	.dm-rhero h1 {
+		font-size: 44px;
+	}
+
+	.dm-rfacts {
+		grid-template-columns: 1fr;
+	}
+
+	.dm-rband {
+		grid-template-columns: 1fr;
+	}
+
+	.dm-rband-actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+}
+
+@media only screen and (max-width: 767px) {
+	.dm-rgrid,
+	.dm-rsteps {
+		grid-template-columns: 1fr;
+	}
+
+	.dm-rsec-head {
+		gap: 14px;
+	}
+
+	.dm-rsec-icon {
+		width: 48px;
+		height: 48px;
+		border-radius: 13px;
+	}
+
+	.content-section .dm-rsec-head h2 {
+		font-size: 36px;
+	}
+
+	.dm-rc,
+	.dm-rband,
+	.dm-rfact {
+		padding: 24px;
+	}
+
+	.dm-rc h3,
+	.dm-rband h3 {
+		font-size: 25px;
+	}
+
+	.dm-rc-icon {
+		width: 54px;
+		height: 54px;
+		border-radius: 15px;
+	}
+
+	.dm-rhero {
+		padding: 104px 20px 48px;
+	}
+
+	.dm-rhero h1 {
+		font-size: 36px;
+	}
+
+	.dm-rmedia-cover {
+		padding: 22px;
+	}
+
+	.dm-rmedia-cover .dm-rmedia-title {
+		font-size: 24px;
+	}
+
+	.dm-rmedia-icon {
+		top: 20px;
+		right: 20px;
+	}
+
+	.dm-rmedia-icon .dm-icon {
+		width: 48px;
+		height: 48px;
+	}
+
+	.dm-rget {
+		padding: 24px;
+	}
+
+	.content-section .dm-rget h2 {
+		font-size: 34px;
+	}
+
+	.dm-rget .dm-guide {
+		padding: 20px;
 	}
 }
 

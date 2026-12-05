@@ -1,4 +1,6 @@
-// /free: the "Download free guide" forms. One form per guide card.
+// /resources and /resources/<guide>: the download form on each guide page,
+// the click-to-play video at the top of a guide page, and old /free#<guide>
+// links, which now open that guide's page.
 // Name + email go to POST /api/free-guide (validated again on the server);
 // the answer carries the download links, shown on screen right away.
 // Nothing is emailed. The button stays disabled while a request is in flight,
@@ -54,7 +56,8 @@
 
   [].forEach.call(document.querySelectorAll(".dm-guide"), function (card) {
     var open = card.querySelector(".dm-guide-open"), form = card.querySelector(".dm-guide-form");
-    var submit = form.querySelector(".dm-guide-submit"), started = 0, busy = false;
+    var submit = form.querySelector(".dm-guide-submit"), started = form.hidden ? 0 : Date.now(), busy = false;
+    var label = submit.innerHTML;
 
     open.addEventListener("click", function () {
       var show = form.hidden;
@@ -95,11 +98,29 @@
           status(form, (r.data && r.data.message) || "That didn't work, and nothing was saved. Please try again in a few minutes.");
         })
         .catch(function () { status(form, NETWORK); })
-        .then(function () { busy = false; submit.disabled = false; submit.textContent = "Get the guide"; });
+        .then(function () { busy = false; submit.disabled = false; submit.innerHTML = label; });
     });
   });
 
-  // A link straight to a guide (/free#first-sale) opens its form.
+  // Video at the top of a guide page: YouTube loads only when asked.
+  [].forEach.call(document.querySelectorAll(".dm-rmedia-yt"), function (v) {
+    v.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + v.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+      f.title = v.getAttribute("aria-label");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.allowFullscreen = true;
+      var box = document.createElement("div");
+      box.className = "dm-rmedia dm-rmedia-playing";
+      box.appendChild(f);
+      v.replaceWith(box);
+    });
+  });
+
+  // Old links straight to a guide (/free#first-sale, now /resources#first-sale)
+  // open that guide's own page.
   var hash = location.hash.slice(1), target = hash && document.getElementById(hash);
-  if (target && target.classList.contains("dm-guide")) target.querySelector(".dm-guide-open").click();
+  var link = target && target.classList.contains("dm-rc") && target.querySelector(".dm-rc-link");
+  if (link) location.replace(link.href);
 })();
