@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Cloudflare Workers and D1 Backend Built With Copilot | Dwain Browne</title>
+    <meta name="description" content="In a July 2025 video, Dwain Browne built a parking app backend on Cloudflare Workers and D1, using a Copilot instructions file to keep the AI on track.">
+    <meta property="article:published_time" content="2025-07-20T04:55:00-04:00">
+    <meta property="article:modified_time" content="2026-12-06">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,500,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css?v=20260529-9">
+    <link rel="stylesheet" type="text/css" href="../assets/css/additions.css">
+    <link rel="canonical" href="https://dwain.me/blog/cloudflare-workers-d1-copilot-backend">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <meta name="author" content="Dwain Browne">
+    <meta property="og:site_name" content="Dwain Browne">
+    <meta property="og:title" content="Cloudflare Workers and D1 Backend Built With Copilot | Dwain Browne">
+    <meta property="og:description" content="In a July 2025 video, Dwain Browne built a parking app backend on Cloudflare Workers and D1, using a Copilot instructions file to keep the AI on track.">
+    <meta property="og:url" content="https://dwain.me/blog/cloudflare-workers-d1-copilot-backend">
+    <meta property="og:image" content="https://dwain.me/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwain Browne, founder and CEO of SnapSuite and LeadScore AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dwainbrowne">
+    <meta name="twitter:title" content="Cloudflare Workers and D1 Backend Built With Copilot | Dwain Browne">
+    <meta name="twitter:description" content="In a July 2025 video, Dwain Browne built a parking app backend on Cloudflare Workers and D1, using a Copilot instructions file to keep the AI on track.">
+    <meta name="twitter:image" content="https://dwain.me/assets/images/og-image.png">
+    <script>
+(function () {
+  try {
+    var ss = window.sessionStorage, ls = window.localStorage, q = new URLSearchParams(location.search);
+    var r = document.referrer || "", external = r && r.indexOf(location.host) < 0;
+    var tags = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "ref", "gclid", "fbclid", "ttclid"].forEach(function (k) {
+      var v = q.get(k); if (v) tags[k] = v.slice(0, 100);
+    });
+    var visit = JSON.stringify({ landing: (location.pathname + location.search).slice(0, 200), referrer: external ? r.slice(0, 300) : "", tags: tags, at: new Date().toISOString() });
+    if (!ss.getItem("dm-visit")) ss.setItem("dm-visit", visit);
+    if (!ls.getItem("dm-first")) ls.setItem("dm-first", visit);
+    var pages = JSON.parse(ss.getItem("dm-pages") || "[]");
+    if (pages[pages.length - 1] !== location.pathname) { pages.push(location.pathname); ss.setItem("dm-pages", JSON.stringify(pages.slice(-15))); }
+  } catch (e) {}
+})();
+</script>
+    <script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ss = window.sessionStorage;
+    if (q.get("full") === "1") { ss.setItem("dm-full", "1"); return; }
+    if (ss.getItem("dm-full")) return;
+    var ua = navigator.userAgent || "", ref = (document.referrer || "").toLowerCase();
+    if (ref.indexOf(location.host) > -1) return;
+    var phone = /iPhone|iPod|Android.*Mobile|Mobile Safari|musical_ly|BytedanceWebview|Instagram/i.test(ua) || (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600);
+    if (!phone) return;
+    var tag = (q.get("src") || q.get("ref") || q.get("utm_source") || "").toLowerCase();
+    var from = /tiktok|^tt$/.test(tag) || /musical_ly|bytedance|tiktok/i.test(ua) || /tiktok\.com/.test(ref) ? "tiktok"
+      : /instagram|^ig$/.test(tag) || /Instagram/.test(ua) || /instagram\.com/.test(ref) ? "instagram"
+      : /youtube|shorts|^yt$/.test(tag) || /youtube\.com|youtu\.be|android\.youtube/.test(ref) ? "youtube" : "";
+    if (!from) return;
+    ss.setItem("dm-social", from);
+    var home = /^\/(index(\.html)?)?$/.test(location.pathname);
+    if (home && !ss.getItem("dm-routed")) { ss.setItem("dm-routed", "1"); location.replace("/links?src=" + from); return; }
+    document.documentElement.setAttribute("data-dm-social", from);
+  } catch (e) {}
+})();
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://dwain.me/blog/cloudflare-workers-d1-copilot-backend#article",
+  "mainEntityOfPage": "https://dwain.me/blog/cloudflare-workers-d1-copilot-backend",
+  "headline": "I built my parking app&#x27;s backend on Cloudflare Workers and D1 by giving Copilot a rulebook first.",
+  "description": "In a July 2025 video, Dwain Browne built a parking app backend on Cloudflare Workers and D1, using a Copilot instructions file to keep the AI on track.",
+  "image": "https://dwain.me/assets/images/og-image.png",
+  "datePublished": "2025-07-20T04:55:00-04:00",
+  "dateModified": "2026-12-06",
+  "articleSection": "AI developer",
+  "keywords": "AI",
+  "inLanguage": "en-CA",
+  "author": {
+    "@type": "Person",
+    "@id": "https://dwain.me/#person",
+    "name": "Dwain Browne",
+    "url": "https://dwain.me/about"
+  },
+  "publisher": {
+    "@id": "https://dwain.me/#person"
+  },
+  "isPartOf": {
+    "@id": "https://dwain.me/#website"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "Cloudflare Workers + D1 Database Setup: Real App Build (Pt. 3)",
+    "description": "In a July 2025 video, Dwain Browne built a parking app backend on Cloudflare Workers and D1, using a Copilot instructions file to keep the AI on track.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/cOnuLgDfSvc/hqdefault.jpg",
+    "uploadDate": "2025-07-20T04:55:00-04:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/cOnuLgDfSvc",
+    "contentUrl": "https://www.youtube.com/watch?v=cOnuLgDfSvc"
+  }
+}
+    </script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="site-page" data-clarity-mask="True">
+  <nav class="page-nav dm-header" aria-label="Primary navigation">
+    <a class="brand-link" href="/"><img src="../assets/images/logo.png" alt="">Dwain Browne</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="screen-reader-text">Menu</span>
+    </button>
+    <div class="page-nav-links" id="primary-menu">
+      <a href="/about">About</a>
+      <a href="/companies">Companies</a>
+      <a href="../consultation/">Consult</a>
+      <a href="/community">Community</a>
+      <a href="/courses">Courses</a>
+      <a href="/resources">Resources</a>
+      <a href="/speaking">Speaking</a>
+      <a href="/live">Videos</a>
+      <a href="/blog">Blog</a>
+      <a href="/connect">Connect</a>
+      <a class="dm-menu-cta" href="/connect#contact">Get in touch</a>
+    </div>
+    <a class="db-button primary dm-header-cta" href="/connect#contact">Get in touch</a>
+  </nav>
+
+  <main class="page-shell article-layout">
+    <article class="article-body">
+      <p class="article-meta">AI developer &middot; <time datetime="2025-07-20">July 20, 2025</time></p>
+      <h1>I built my parking app&#x27;s backend on Cloudflare Workers and D1 by giving Copilot a rulebook first.</h1>
+      <p>An AI coding assistant stays on track when you write its rulebook before it writes any code. I published this video in July 2025. In it I built the backend for a parking permit app that way, on a Cloudflare Worker and a D1 database. The video ran longer than I hoped, and most of the bumps came from setup, not code. This is Part 3 of my build series. <a href="https://www.youtube.com/watch?v=GAOWlcOK0GA">Part 1 on YouTube</a> covers the planning and <a href="https://www.youtube.com/watch?v=w8F9DDe2_zs">Part 2</a> covers getting the app set up.</p>
+      <h2>The business case</h2>
+      <p>The app is a proof of concept for parking enforcement in condo buildings. A tenant fills in a form to get a parking pass for a visitor&#x27;s car. An enforcement officer looks the plate up and either confirms the pass or issues a ticket. The office manager or owner pulls a report of every ticket issued across one or more buildings.</p>
+      <p>All three parts read and write the same data, so the backend had to come first. It&#x27;s a plain client-server setup, except that on Cloudflare it runs at scale from day one.</p>
+      <p>The habit that carries over to any AI build is control. I wrote down what I wanted before the AI wrote any code, and I updated those notes every time it got something wrong.</p>
+      <h2>The backend I needed</h2>
+      <p>The front end is a <a href="https://nuxt.com/">Nuxt</a> app. It talks to a <a href="https://workers.cloudflare.com/">Cloudflare Worker</a>, and the Worker talks to a <a href="https://developers.cloudflare.com/d1/">D1</a> database, gets the results and hands them back. For this part I skipped the user interface and logins and focused on the API and the database.</p>
+      <h2>Why D1 fit this app</h2>
+      <p>D1 is Cloudflare&#x27;s database built on <a href="https://www.sqlite.org/">SQLite</a>. Cloudflare designs it to scale out across many smaller databases, one per user or tenant, and a single database tops out at <a href="https://developers.cloudflare.com/d1/platform/limits/">10 GB on the paid plan</a>.</p>
+      <p>For a much larger application I&#x27;d still reach for a traditional database like <a href="https://www.postgresql.org/">Postgres</a> or, in my case, <a href="https://azure.microsoft.com/en-us/products/cosmos-db">Azure Cosmos DB</a>. This app is different. I was dealing with maybe a hundred condos, and in my view even 10,000 condos wouldn&#x27;t get near the scale that breaks it.</p>
+      <h2>Instructions before code</h2>
+      <p>I made a new GitHub repo, then ran <code>npm create cloudflare</code> to scaffold a TypeScript Worker. That <a href="https://developers.cloudflare.com/workers/wrangler/">installs Wrangler</a>, Cloudflare&#x27;s command-line tool, and gives you a basic app you can deploy. I swapped the default request handling for <a href="https://hono.dev/">Hono</a>, which seemed like the better choice.</p>
+      <p>Then I brought in the software requirements document I&#x27;d written with <a href="https://chatgpt.com/">ChatGPT</a> in Part 1. In <a href="https://code.visualstudio.com/">VS Code</a>, I had <a href="https://www.anthropic.com/claude">Claude</a> 4 inside <a href="https://github.com/features/copilot">GitHub Copilot</a> turn it into a <a href="https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot">Copilot instructions file</a> plus a task list linked from it. The model has no memory between prompts. When it reads the instructions file first and then the task list, it stays focused on the job.</p>
+      <p>Copilot&#x27;s first task list wanted guest reservations, violation management and communication, the whole nine yards. I told it to stick to the backend with no authentication, and I kept the long list as a backlog for later.</p>
+      <h2>Starting with the schema</h2>
+      <p>I opened a fresh chat and asked for a schema that only accepts parking permit requests by license plate and tenant details. It came back with tables for tenants, vehicles, permit types, permit requests and approved permits. That was more tables than I&#x27;d have chosen, and the tenant had no address, but I let it run.</p>
+      <p>Claude then tried to create the database itself. It noticed my Wrangler file had no database name, added one and ran the SQL to build the tables in D1.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0;border-radius:12px"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/cOnuLgDfSvc" title="Cloudflare Workers + D1 Database Setup – Real App Build (Pt. 3)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p><strong>Jump to</strong></p>
+      <ul>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=0s">0:00 Introduction to Cloudflare and D1 Database</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=74s">1:14 Overview of the Parking App Concept</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=244s">4:04 Overview of Cloudflare and D1 Database</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=382s">6:22 Setting Up the Cloudflare Worker and D1 Database</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=394s">6:34 Creating the SDR for Vibe Coding</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=468s">7:48 Implementing the Backend with Cloudflare and D1</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=574s">9:34 Vibe Coding Copilot Instructions and Task List</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=884s">14:44 Creating the Database Schema</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=1069s">17:49 Security Considerations</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=1222s">20:22 Creating a Tenant API Request</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=1278s">21:18 Handling Unique User Submissions</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=1355s">22:35 Setting Up Cloudflare Workers API</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=1444s">24:04 Testing and Debugging the API</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=1696s">28:16 Deploying the Database to the Cloud</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=1887s">31:27 Final Testing and Validation</a></li>
+      <li><a href="https://www.youtube.com/watch?v=cOnuLgDfSvc&amp;t=2170s">36:10 Conclusion and Next Steps</a></li>
+      </ul>
+      <p>The full build is in the video: <a href="https://www.youtube.com/watch?v=cOnuLgDfSvc">watch the Workers and D1 backend build on YouTube</a>.</p>
+      <h2>Security I left out</h2>
+      <p>Hono&#x27;s CORS middleware checks that each request comes from a specific web address before it carries on. That isn&#x27;t authentication. I also added a shared code in an environment variable on both the front end and the Worker, checked on every request. I said it plainly in the video: it isn&#x27;t foolproof and it isn&#x27;t a full security implementation.</p>
+      <p>A real public app needs an authentication server that issues a token, with the Worker checking that token before it serves a request. That was outside this proof of concept, so treat these two checks as a placeholder only. I covered a proper login on Cloudflare in <a href="https://dwain.me/blog/secure-vibe-coded-app-cloudflare">how I put a real login in front of a vibe-coded app</a>.</p>
+      <h2>One form, one endpoint</h2>
+      <p>The tenant form is simple, and a single submission meant three actions in the backend: create the tenant, register the vehicle and issue the permit. If that tenant came back a month later, the app would create a second record for the same person. I tied each tenant to their email address so a returning tenant gets a new permit and keeps one record.</p>
+      <p>I gave Copilot a screenshot of the form and told it the API should support only that. It built one central endpoint, added the full address to the tenant table, wrote a migration and created an HTTP file with dummy data to test against.</p>
+      <h2>Where I got stuck</h2>
+      <p>Copilot went in circles over the Wrangler config. I had a <code>wrangler.toml</code> and a <code>wrangler.jsonc</code> with the same settings. My understanding was that TOML came first and JSON came later, and Cloudflare&#x27;s <a href="https://developers.cloudflare.com/workers/wrangler/configuration/">configuration docs</a> confirm Wrangler supports both and recommends <code>wrangler.jsonc</code> for new projects. The loop came from the working directory. The Wrangler file sat in a subfolder while commands ran from the root. Once it worked, I had Copilot add that fix to the instructions file marked as important.</p>
+      <p>The first test requests failed because the migration hadn&#x27;t run, then because a required request number wasn&#x27;t being generated. Those were basic autogeneration errors. I committed each time something worked and kept the bites small, because AI coding can go off the rails fast.</p>
+      <h2>Proving it in the cloud</h2>
+      <p>My tables weren&#x27;t showing in the Cloudflare dashboard because <code>wrangler d1 execute</code> had run against a local database. Adding the <a href="https://developers.cloudflare.com/d1/wrangler-commands/"><code>--remote</code> flag</a> sent the schema to Cloudflare. Then I sent a POST from <a href="https://www.postman.com/">Postman</a> to the deployed Worker. It rejected my first license plate format, accepted the second, and the request showed up in D1.</p>
+      <h2>What the backend is for</h2>
+      <p>Disclosure: in April 2026 I said Cloudflare gave me a $25,000 credit as sponsorship. No affiliate links.</p>
+      <p>I finished with an API that takes a permit request and saves it to D1. Next, the enforcement app looks plates up against it and the owner gets a dashboard. If you want to build your own app on this stack, <a href="https://dwain.me/free-course?src=blog">take my free Cloudflare course</a>.</p>
+      <!-- Author blurb: shared component (author-blurb.md), rendered automatically at the end. Not pasted. -->
+      <section id="author-blurb">
+        <h2>About Dwain</h2>
+        <div class="dm-f-teacher">
+          <img src="../assets/images/profile/dwain-headshot.jpg" alt="Dwain Browne" width="96" height="96" loading="lazy">
+          <div>
+            <p>I'm Dwain Browne, Founder of LeadScore AI and SnapSuite. I'm a Toronto-based software architect with 25+ years across software, sales, operations and entrepreneurship. SnapSuite helps contractors and trades teams get paid faster, and LeadScore AI shows you which leads deserve your next call. I also run Vibe Code to Profit, a community helping people build software with AI.</p>
+            <p><a href="https://www.youtube.com/@dwainbrowne">YouTube</a> &middot; <a href="https://www.linkedin.com/in/dwainbrowne">LinkedIn</a> &middot; <a href="https://calendly.com/snapsuite/60min">Book a call</a></p>
+          </div>
+        </div>
+      </section>
+    </article>
+    <aside class="article-sidebar">
+      <h2>More from Dwain</h2>
+      <a href="https://dwain.me/free-course?src=blog">Take the free Cloudflare course</a>
+      <a href="/live">Watch live builds</a>
+      <a href="/community">Join Vibe Code to Profit</a>
+    </aside>
+  </main>
+
+  <footer class="page-shell page-footer dm-footer">
+    <div class="dm-footer-top">
+      <div class="dm-footer-about">
+        <a class="dm-footer-brand" href="/"><img src="/assets/images/logo.png" alt="">Dwain Browne</a>
+        <p>Founder and CEO of SnapSuite and LeadScore AI. Toronto, Canada.</p>
+      </div>
+      <div class="dm-footer-social" role="group" aria-label="Social media">
+        <a href="https://www.youtube.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainbrowne)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainbrowne</span></span></a>
+        <a href="https://www.youtube.com/@dwainunfinished" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainunfinished)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainunfinished</span></span></a>
+        <a href="https://www.tiktok.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwainbrowne)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwainbrowne</span></span></a>
+        <a href="https://www.tiktok.com/@dwain.me" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwain.me)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwain.me</span></span></a>
+        <a href="https://instagram.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on Instagram (@dwainbrowne)"><img width="24" height="24" src="/assets/images/instagram.png" alt=""><span class="dm-footer-social-label">Instagram <span>@dwainbrowne</span></span></a>
+        <a href="https://twitter.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on X (@dwainbrowne)"><img width="24" height="24" src="/assets/images/twitter.png" alt=""><span class="dm-footer-social-label">X <span>@dwainbrowne</span></span></a>
+        <a href="https://www.linkedin.com/in/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on LinkedIn (@dwainbrowne)"><img width="24" height="24" src="/assets/images/linkedIn.png" alt=""><span class="dm-footer-social-label">LinkedIn <span>@dwainbrowne</span></span></a>
+        <a href="https://www.pinterest.ca/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on Pinterest (@dwainbrowne)"><img width="24" height="24" src="/assets/images/pinterest.png" alt=""><span class="dm-footer-social-label">Pinterest <span>@dwainbrowne</span></span></a>
+      </div>
+    </div>
+    <nav class="dm-footer-cols" aria-label="Footer">
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Explore</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/live">Videos</a></li>
+          <li><a href="/speaking">Speaking</a></li>
+          <li><a href="/press-kit">Press Kit</a></li>
+          <li><a href="/one-sheet">One Sheet</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Companies</p>
+        <ul>
+          <li><a href="/companies">All companies</a></li>
+          <li><a href="/snapsuite">SnapSuite</a></li>
+          <li><a href="/leadscore">LeadScore</a></li>
+          <li><a href="/affordly">Affordly</a></li>
+          <li><a href="/vibe-code-to-profit">VibeCode 2 Profit</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Learn</p>
+        <ul>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/links">Start an AI business</a></li>
+          <li><a href="/free-course">Free course</a></li>
+          <li><a href="/free-community">Free community</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/weekly-live">Weekly live</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Work with Dwain</p>
+        <ul>
+          <li><a href="/consultation/">Consult</a></li>
+          <li><a href="/strategy-call">Strategy call</a></li>
+          <li><a href="/connect">Connect</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group dm-footer-group-wide">
+        <p class="dm-footer-heading">Blog</p>
+        <ul>
+          <li><a href="/blog/cloudflare-workers-d1-copilot-backend">I built my parking app&#x27;s backend on Cloudflare Workers and D1 by giving Copilot a rulebook first</a></li>
+          <li><a href="/blog/deploying-my-app-to-cloudflare-pages-vibe-coding-pt-2">My first Cloudflare deploy of an AI-built app failed twice, and both fixes took minutes</a></li>
+          <li><a href="/blog/how-i-m-building-a-real-app-on-cloudflare-in-24-hours-part-1">I plan the whole app in ChatGPT before I let AI write any code</a></li>
+          <li><a href="/blog/behind-the-scenes-of-an-entrepreneur">I&#x27;ve quit more things than I can count, so I started again with the mess on camera</a></li>
+          <li><a href="/blog/cloudflare-tutorial-storage-vs-cache-kv-r2">Put big files in R2 and hot data in KV, or your database becomes the bottleneck</a></li>
+          <li><a href="/blog">All posts</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="dm-footer-legal">&copy; Copyright 2026 <span>Dwain Browne</span>. All rights reserved.</p>
+  </footer>
+<div class="page-shell"><p><a href="/privacy">Privacy</a> · <button class="db-button" type="button" data-dm-cookie-choices>Cookie choices</button></p></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/site.js"></script>
+<script id="dm-analytics-config" type="application/json">{"providers":{"ga4":"G-SN2LKLC5TK","clarity":"zfniq3jdna"},"page":"/blog/cloudflare-workers-d1-copilot-backend","paths":["/","/about","/companies","/snapsuite","/leadscore","/affordly","/speaking","/live","/blog","/blog/vibe-coding-engineering-judgment","/blog/lead-scoring-prioritization","/blog/smallest-system-that-proves-the-point","/blog/read-ai-vs-fireflies-vs-otter","/blog/spec-kit-large-projects","/blog/spec-kit-alternative-large-codebase","/blog/github-copilot-cli-first-look","/blog/prove-the-ai-roi","/blog/cloudflare-30k-saas","/blog/secure-vibe-coded-app-cloudflare","/blog/build-second-brain-codebase","/blog/turning-meeting-transcripts-into-action-items","/blog/building-a-business-on-cloudflare","/blog/2026-entrepreneur-ai-coding-stack","/blog/non-u-s-entrepreneurs-can-start","/blog/5-levels-vibe-coding","/blog/vibe-coding-cloudflare-build-meeting-manager","/blog/lead-scoring-for-builders","/blog/cloudflare-for-non-technical-founders","/blog/antigua-caribbean-need-for-ai","/blog/vibe-coding-guide-beginner-pro","/blog/cloudflare-outage-validate-your-data","/blog/how-to-survive-an-aws-outage-with-cloudflare","/blog/how-startup-funding-works","/blog/how-to-automate-your-meeting-notes-from-read-ai-to-notion-part-1","/blog/vibe-coding-production-apps","/blog/200-000-lines-of-code-in-just-30-days-part-1","/blog/how-i-became-an-entrepreneur-my-story","/blog/what-is-the-internet-teach-my-mom","/blog/what-is-a-browser-teach-my-mom","/blog/how-do-i-search-the-internet-teach-my-mom","/blog/what-can-i-do-on-the-internet-teach-my-mom","/blog/what-is-an-email-teach-my-mom","/blog/how-to-access-my-email-teach-my-mom","/blog/why-do-i-have-to-login","/blog/women-leaders-toastmaster-international-contest","/blog/harder-than-you-think-keep-pushing","/blog/fable-5-here-now-beginners-need","/blog/t3-code-first-impressions","/blog/rewriting-my-startup-200-000-lines-of-code-in-30-days-part-2","/blog/cloudflare-tutorial-how-the-internet-actually-works","/blog/cloudflare-tutorial-when-your-app-needs-a-background-job","/blog/cut-your-database-costs-with-cloudflare-kv","/blog/ai-for-business-owners-antigua-seminar","/blog/vibe-coding-limits-killing-workflow","/blog/vibe-coding-live-qa-2026-03-06","/blog/why-cloudflare-in-2025-a-developer-entrepreneur-s-take-not-s","/blog/cloudflare-containers-explained-deploy-your-first-app-in-minutes","/blog/things-will-get-messy","/blog/vibe-coding-cloudflare-building-meeting-manager","/blog/is-cloudflare-the-best-choice-in-2026","/blog/being-an-entrepreneur","/blog/cloudflare-tutorial-how-web-request-flows","/blog/gpt-5-vs-claude-4-dotnet-test","/blog/cloudflare-tutorial-what-is-ssr-vs-spa","/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4","/blog/cloudflare-tutorial-stateful-vs-stateless","/blog/cloudflare-tutorial-storage-vs-cache-kv-r2","/blog/deploying-my-app-to-cloudflare-pages-vibe-coding-pt-2","/blog/cloudflare-workers-d1-copilot-backend","/blog/how-i-m-building-a-real-app-on-cloudflare-in-24-hours-part-1","/blog/behind-the-scenes-of-an-entrepreneur","/community","/vibe-code-to-profit","/connect","/speaking-trade-operations","/speaking-sales","/speaking-ai-operations","/speaking-vibe-code-to-profit","/press-kit","/one-sheet","/lives","/404.html","/consultation/","/privacy","/links","/free-community","/free-course","/solo-entrepreneur","/scaling-entrepreneur","/strategy-call","/weekly-live","/courses","/resources","/resources/start-a-us-company","/resources/build-your-first-app","/resources/first-lead-first-sale","/resources/scale-your-business","/resources/scale-your-app"],"anchors":["primary-menu","author-blurb"],"videos":[]}</script>
+    <script src="/assets/js/analytics.js"></script>
+</body>
+</html>
