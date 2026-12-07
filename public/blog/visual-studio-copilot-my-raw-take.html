@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>GitHub Copilot in Visual Studio: My Raw Take (2025) | Dwain Browne</title>
+    <meta name="description" content="In a June 2025 video, Dwain Browne tested GitHub Copilot agent mode in Visual Studio on a legacy .NET 8 Azure Functions API and found it finally useful.">
+    <meta property="article:published_time" content="2025-06-09T10:00:50-04:00">
+    <meta property="article:modified_time" content="2026-12-06">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,500,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css?v=20260529-9">
+    <link rel="stylesheet" type="text/css" href="../assets/css/additions.css">
+    <link rel="canonical" href="https://dwain.me/blog/visual-studio-copilot-my-raw-take">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <meta name="author" content="Dwain Browne">
+    <meta property="og:site_name" content="Dwain Browne">
+    <meta property="og:title" content="GitHub Copilot in Visual Studio: My Raw Take (2025) | Dwain Browne">
+    <meta property="og:description" content="In a June 2025 video, Dwain Browne tested GitHub Copilot agent mode in Visual Studio on a legacy .NET 8 Azure Functions API and found it finally useful.">
+    <meta property="og:url" content="https://dwain.me/blog/visual-studio-copilot-my-raw-take">
+    <meta property="og:image" content="https://dwain.me/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwain Browne, founder and CEO of SnapSuite and LeadScore AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dwainbrowne">
+    <meta name="twitter:title" content="GitHub Copilot in Visual Studio: My Raw Take (2025) | Dwain Browne">
+    <meta name="twitter:description" content="In a June 2025 video, Dwain Browne tested GitHub Copilot agent mode in Visual Studio on a legacy .NET 8 Azure Functions API and found it finally useful.">
+    <meta name="twitter:image" content="https://dwain.me/assets/images/og-image.png">
+    <script>
+(function () {
+  try {
+    var ss = window.sessionStorage, ls = window.localStorage, q = new URLSearchParams(location.search);
+    var r = document.referrer || "", external = r && r.indexOf(location.host) < 0;
+    var tags = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "ref", "gclid", "fbclid", "ttclid"].forEach(function (k) {
+      var v = q.get(k); if (v) tags[k] = v.slice(0, 100);
+    });
+    var visit = JSON.stringify({ landing: (location.pathname + location.search).slice(0, 200), referrer: external ? r.slice(0, 300) : "", tags: tags, at: new Date().toISOString() });
+    if (!ss.getItem("dm-visit")) ss.setItem("dm-visit", visit);
+    if (!ls.getItem("dm-first")) ls.setItem("dm-first", visit);
+    var pages = JSON.parse(ss.getItem("dm-pages") || "[]");
+    if (pages[pages.length - 1] !== location.pathname) { pages.push(location.pathname); ss.setItem("dm-pages", JSON.stringify(pages.slice(-15))); }
+  } catch (e) {}
+})();
+</script>
+    <script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ss = window.sessionStorage;
+    if (q.get("full") === "1") { ss.setItem("dm-full", "1"); return; }
+    if (ss.getItem("dm-full")) return;
+    var ua = navigator.userAgent || "", ref = (document.referrer || "").toLowerCase();
+    if (ref.indexOf(location.host) > -1) return;
+    var phone = /iPhone|iPod|Android.*Mobile|Mobile Safari|musical_ly|BytedanceWebview|Instagram/i.test(ua) || (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600);
+    if (!phone) return;
+    var tag = (q.get("src") || q.get("ref") || q.get("utm_source") || "").toLowerCase();
+    var from = /tiktok|^tt$/.test(tag) || /musical_ly|bytedance|tiktok/i.test(ua) || /tiktok\.com/.test(ref) ? "tiktok"
+      : /instagram|^ig$/.test(tag) || /Instagram/.test(ua) || /instagram\.com/.test(ref) ? "instagram"
+      : /youtube|shorts|^yt$/.test(tag) || /youtube\.com|youtu\.be|android\.youtube/.test(ref) ? "youtube" : "";
+    if (!from) return;
+    ss.setItem("dm-social", from);
+    var home = /^\/(index(\.html)?)?$/.test(location.pathname);
+    if (home && !ss.getItem("dm-routed")) { ss.setItem("dm-routed", "1"); location.replace("/links?src=" + from); return; }
+    document.documentElement.setAttribute("data-dm-social", from);
+  } catch (e) {}
+})();
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://dwain.me/blog/visual-studio-copilot-my-raw-take#article",
+  "mainEntityOfPage": "https://dwain.me/blog/visual-studio-copilot-my-raw-take",
+  "headline": "Copilot in full Visual Studio finally earned a place in my C# backend work in June 2025.",
+  "description": "In a June 2025 video, Dwain Browne tested GitHub Copilot agent mode in Visual Studio on a legacy .NET 8 Azure Functions API and found it finally useful.",
+  "image": "https://dwain.me/assets/images/og-image.png",
+  "datePublished": "2025-06-09T10:00:50-04:00",
+  "dateModified": "2026-12-06",
+  "articleSection": "AI developer",
+  "keywords": "AI",
+  "inLanguage": "en-CA",
+  "author": {
+    "@type": "Person",
+    "@id": "https://dwain.me/#person",
+    "name": "Dwain Browne",
+    "url": "https://dwain.me/about"
+  },
+  "publisher": {
+    "@id": "https://dwain.me/#person"
+  },
+  "isPartOf": {
+    "@id": "https://dwain.me/#website"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "Visual Studio Copilot: My Raw Take",
+    "description": "In a June 2025 video, Dwain Browne tested GitHub Copilot agent mode in Visual Studio on a legacy .NET 8 Azure Functions API and found it finally useful.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Wmy_lsQ4GNk/hqdefault.jpg",
+    "uploadDate": "2025-06-09T10:00:50-04:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/Wmy_lsQ4GNk",
+    "contentUrl": "https://www.youtube.com/watch?v=Wmy_lsQ4GNk"
+  }
+}
+    </script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="site-page" data-clarity-mask="True">
+  <nav class="page-nav dm-header" aria-label="Primary navigation">
+    <a class="brand-link" href="/"><img src="../assets/images/logo.png" alt="">Dwain Browne</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="screen-reader-text">Menu</span>
+    </button>
+    <div class="page-nav-links" id="primary-menu">
+      <a href="/about">About</a>
+      <a href="/companies">Companies</a>
+      <a href="../consultation/">Consult</a>
+      <a href="/community">Community</a>
+      <a href="/courses">Courses</a>
+      <a href="/resources">Resources</a>
+      <a href="/speaking">Speaking</a>
+      <a href="/live">Videos</a>
+      <a href="/blog">Blog</a>
+      <a href="/connect">Connect</a>
+      <a class="dm-menu-cta" href="/connect#contact">Get in touch</a>
+    </div>
+    <a class="db-button primary dm-header-cta" href="/connect#contact">Get in touch</a>
+  </nav>
+
+  <main class="page-shell article-layout">
+    <article class="article-body">
+      <p class="article-meta">AI developer &middot; <time datetime="2025-06-09">June 9, 2025</time></p>
+      <h1>Copilot in full Visual Studio finally earned a place in my C# backend work in June 2025.</h1>
+      <p>I published this raw take in June 2025, after about a year of using <a href="https://github.com/features/copilot">GitHub Copilot</a> in <a href="https://code.visualstudio.com/">Visual Studio Code</a>. This time I tested it in full <a href="https://visualstudio.microsoft.com/">Visual Studio</a>, the grown-up version, on real production code for my startup. It&#x27;s for C# developers who gave up on Copilot in Visual Studio and want to know if it&#x27;s worth another try.</p>
+      <h2>The business case</h2>
+      <p>Most of my backend work is C#, and that happens in Visual Studio. For a long time Copilot there lagged far behind VS Code, so I copied code into <a href="https://chatgpt.com/">ChatGPT</a> and pasted answers back. That got me through, but it was a lot of copying back and forth.</p>
+      <p>In this video I gave it a real job on a legacy API that has memory problems. Copilot in agent mode set up dependency injection for one class, pulled in the related files and built the project itself. It was much better than when I&#x27;d tried it a month earlier.</p>
+      <p>If Copilot in Visual Studio failed you before, try it again, keep it focused on one file or class, and experiment with the models.</p>
+      <h2>Copilot in VS Code first</h2>
+      <p>When I started with Copilot in VS Code, it was terrible. I tried <a href="https://cursor.com/">Cursor</a> and <a href="https://windsurf.com/">Windsurf</a>, but VS Code stayed my tool of choice, so I kept trying to make Copilot work.</p>
+      <p>Over the three or four months before this video, it got significantly better. At the start it was easier to paste code into ChatGPT, ask questions and paste the answer back. I stopped doing that. By June 2025, 90% of my work happened in the editor.</p>
+      <h2>Where Visual Studio lagged</h2>
+      <p>Visual Studio was a different story. The worst part was code mapping. I&#x27;d get a suggestion, click insert, and it dropped the code anywhere in the file. Sometimes it wasn&#x27;t even syntactically correct. I stopped using it for a while.</p>
+      <p>That improved. In a <a href="https://build.microsoft.com/">Microsoft Build</a> conference session I watched, as I understood it, Microsoft said Visual Studio now uses a local model to read through your files and gather context faster. I could see more context in my own use.</p>
+      <p>My rule from experience is to focus on one file and make small changes to one function or one class. Don&#x27;t try to work across the entire project, although I was starting to see signs that cross-project context worked better.</p>
+      <h2>The legacy API problem</h2>
+      <p>The code on screen is a set of legacy APIs that power my startup&#x27;s backend. Parts of it date back to somewhere between 2012 and 2017. It ran on <a href="https://azure.microsoft.com/products/functions/">Azure Functions</a> with .NET 3.1, and upgrading it to <a href="https://dotnet.microsoft.com/">.NET 8</a> was very painful. Microsoft&#x27;s migration tools helped a lot, and I took the rest class by class through ChatGPT. That saved us a ton of work.</p>
+      <p>In older Azure Functions, dependency injection was a pain. In .NET 8 you can do it properly. Microsoft&#x27;s <a href="https://learn.microsoft.com/azure/azure-functions/dotnet-isolated-process-guide">isolated worker model guide</a> covers how.</p>
+      <p>After the upgrade, the same code base started hitting errors and significant memory problems that it never had before. We moved from the consumption plan to a dedicated plan, and we restarted the system every night to deal with the memory until we could fix it. Microsoft explains the plans in its <a href="https://learn.microsoft.com/azure/azure-functions/functions-scale">Azure Functions hosting options</a>.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0;border-radius:12px"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/Wmy_lsQ4GNk" title="Visual Studio Copilot - My Raw Take" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p><strong>Jump to</strong></p>
+      <ul>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=0s">0:00 Introduction: My Experience with Visual Studio</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=9s">0:09 Initial Struggles with Visual Studio Code</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=68s">1:08 Transition to Visual Studio: The Grownup Version</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=142s">2:22 Real-World Code Examples</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=281s">4:41 Dependency Injection Challenges and Solutions</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=363s">6:03 Performance Issues and Upgrades</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=447s">7:27 Live Demonstration of Copilot</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=702s">11:42 Final Thoughts and Recommendations</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk&amp;t=775s">12:55 Conclusion and Channel Update</a></li>
+      </ul>
+      <p>I show the agent mode run on real code in the full video on my channel: <a href="https://www.youtube.com/watch?v=Wmy_lsQ4GNk">Visual Studio Copilot, My Raw Take, on YouTube</a>.</p>
+      <h2>The agent mode run</h2>
+      <p>The fix I was working toward is dependency injection, class by class. We read the <a href="https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview">Application Insights</a> logs, find where performance suffers, and use that list to decide which class gets injection next.</p>
+      <p>My prompt was short: set up dependency injection for this class and remove <a href="https://sentry.io/">Sentry</a>, because I no longer use it. I ran it in full <a href="https://learn.microsoft.com/visualstudio/ide/copilot-agent-mode">agent mode</a> with <a href="https://platform.openai.com/docs/models/gpt-4.1">GPT-4.1</a>. <a href="https://www.anthropic.com/news/claude-3-7-sonnet">Claude 3.7 Sonnet</a> had been working well, but I kept running into context and usage limits, so I switched.</p>
+      <p>It did a good job pulling in the file, then six more related files. It ran into an error and recovered, which it had recently improved at. It opened the build window and built the project to check its own work.</p>
+      <p>The result removed the old static function and set the class up as a factory with injected dependencies. Older Azure Functions code was full of static functions. I&#x27;d already tested this kind of change, so I knew it would work. It also updated the dependency injection registration in Program.cs.</p>
+      <p>I didn&#x27;t agree with where it placed some files. That didn&#x27;t matter for this job, because I was only converting code to use injection.</p>
+      <h2>What still bugs me</h2>
+      <p>When agent mode runs in Visual Studio, it&#x27;s hard to tell that it&#x27;s running. There&#x27;s no pause button, only an X. The interface is slightly different from VS Code. They&#x27;re different products, but I&#x27;d like the two teams to agree on a standard.</p>
+      <h2>How I use it now</h2>
+      <p>I was on a preview build of Visual Studio, and it was way better. For mundane tasks, the kind a junior developer could spend a whole day on and a senior developer would rather avoid, it was consistent all day long.</p>
+      <p>Experiment with the models. Claude 3.7 had been better for me but slower. I&#x27;d use it until I hit its limits, then switch to the older GPT-4 model. That order might be superstition, but it felt like it worked.</p>
+      <p>By the end of this video I&#x27;d stopped using that older GPT-4 model for code. It&#x27;s good for quick questions, but for coding it didn&#x27;t work for me. The demo above ran on GPT-4.1, a newer model I had switched to. Claude 3.7 was solid. I hadn&#x27;t used <a href="https://gemini.google.com/">Gemini</a> much, so I can&#x27;t speak to it. GitHub keeps the current lineup in its <a href="https://docs.github.com/en/copilot/reference/ai-models/supported-models">supported models list</a>, and it has changed since June 2025.</p>
+      <h2>Try it again</h2>
+      <p>The next step on this same codebase was testing a different tool. I ran <a href="https://developers.openai.com/codex">OpenAI Codex</a> on the same .NET production code in <a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo">the Codex video on YouTube</a>. The earlier rewrite I mention in this video is in <a href="https://www.youtube.com/watch?v=sS_HyTuyLDs">rewriting 200,000 lines of code, Part 1, on YouTube</a>. For other AI coding tools on real projects, read my <a href="https://dwain.me/blog/github-copilot-cli-first-look">first look at GitHub Copilot CLI</a> and my <a href="https://dwain.me/blog/spec-kit-alternative-large-codebase">Spec Kit alternative for large codebases</a>.</p>
+      <p>The point of this test was to see if Copilot could take repetitive work off my plate on real production code. In June 2025, in full Visual Studio, it finally could. If you want help putting AI tools to work on your own product, <a href="https://dwain.me/strategy-call?src=blog">book a strategy call</a>.</p>
+      <section id="author-blurb">
+        <h2>About Dwain</h2>
+        <div class="dm-f-teacher">
+          <img src="../assets/images/profile/dwain-headshot.jpg" alt="Dwain Browne" width="96" height="96" loading="lazy">
+          <div>
+            <p>I'm Dwain Browne, Founder of LeadScore AI and SnapSuite. I'm a Toronto-based software architect with 25+ years across software, sales, operations and entrepreneurship. SnapSuite helps contractors and trades teams get paid faster, and LeadScore AI shows you which leads deserve your next call. I also run Vibe Code to Profit, a community helping people build software with AI.</p>
+            <p><a href="https://www.youtube.com/@dwainbrowne">YouTube</a> &middot; <a href="https://www.linkedin.com/in/dwainbrowne">LinkedIn</a> &middot; <a href="https://calendly.com/snapsuite/60min">Book a call</a></p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+    <aside class="article-sidebar">
+      <h2>More from Dwain</h2>
+      <a href="https://dwain.me/strategy-call?src=blog">Book a strategy call</a>
+      <a href="/live">Watch live builds</a>
+      <a href="/community">Join Vibe Code to Profit</a>
+    </aside>
+  </main>
+
+  <footer class="page-shell page-footer dm-footer">
+    <div class="dm-footer-top">
+      <div class="dm-footer-about">
+        <a class="dm-footer-brand" href="/"><img src="/assets/images/logo.png" alt="">Dwain Browne</a>
+        <p>Founder and CEO of SnapSuite and LeadScore AI. Toronto, Canada.</p>
+      </div>
+      <div class="dm-footer-social" role="group" aria-label="Social media">
+        <a href="https://www.youtube.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainbrowne)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainbrowne</span></span></a>
+        <a href="https://www.youtube.com/@dwainunfinished" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainunfinished)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainunfinished</span></span></a>
+        <a href="https://www.tiktok.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwainbrowne)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwainbrowne</span></span></a>
+        <a href="https://www.tiktok.com/@dwain.me" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwain.me)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwain.me</span></span></a>
+        <a href="https://instagram.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on Instagram (@dwainbrowne)"><img width="24" height="24" src="/assets/images/instagram.png" alt=""><span class="dm-footer-social-label">Instagram <span>@dwainbrowne</span></span></a>
+        <a href="https://twitter.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on X (@dwainbrowne)"><img width="24" height="24" src="/assets/images/twitter.png" alt=""><span class="dm-footer-social-label">X <span>@dwainbrowne</span></span></a>
+        <a href="https://www.linkedin.com/in/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on LinkedIn (@dwainbrowne)"><img width="24" height="24" src="/assets/images/linkedIn.png" alt=""><span class="dm-footer-social-label">LinkedIn <span>@dwainbrowne</span></span></a>
+        <a href="https://www.pinterest.ca/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on Pinterest (@dwainbrowne)"><img width="24" height="24" src="/assets/images/pinterest.png" alt=""><span class="dm-footer-social-label">Pinterest <span>@dwainbrowne</span></span></a>
+      </div>
+    </div>
+    <nav class="dm-footer-cols" aria-label="Footer">
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Explore</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/live">Videos</a></li>
+          <li><a href="/speaking">Speaking</a></li>
+          <li><a href="/press-kit">Press Kit</a></li>
+          <li><a href="/one-sheet">One Sheet</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Companies</p>
+        <ul>
+          <li><a href="/companies">All companies</a></li>
+          <li><a href="/snapsuite">SnapSuite</a></li>
+          <li><a href="/leadscore">LeadScore</a></li>
+          <li><a href="/affordly">Affordly</a></li>
+          <li><a href="/vibe-code-to-profit">VibeCode 2 Profit</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Learn</p>
+        <ul>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/links">Start an AI business</a></li>
+          <li><a href="/free-course">Free course</a></li>
+          <li><a href="/free-community">Free community</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/weekly-live">Weekly live</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Work with Dwain</p>
+        <ul>
+          <li><a href="/consultation/">Consult</a></li>
+          <li><a href="/strategy-call">Strategy call</a></li>
+          <li><a href="/connect">Connect</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group dm-footer-group-wide">
+        <p class="dm-footer-heading">Blog</p>
+        <ul>
+          <li><a href="/blog/visual-studio-copilot-my-raw-take">Copilot in full Visual Studio finally earned a place in my C# backend work in June 2025</a></li>
+          <li><a href="/blog/cloudflare-workers-d1-copilot-backend">I built my parking app&#x27;s backend on Cloudflare Workers and D1 by giving Copilot a rulebook first</a></li>
+          <li><a href="/blog/deploying-my-app-to-cloudflare-pages-vibe-coding-pt-2">My first Cloudflare deploy of an AI-built app failed twice, and both fixes took minutes</a></li>
+          <li><a href="/blog/how-i-m-building-a-real-app-on-cloudflare-in-24-hours-part-1">I plan the whole app in ChatGPT before I let AI write any code</a></li>
+          <li><a href="/blog/behind-the-scenes-of-an-entrepreneur">I&#x27;ve quit more things than I can count, so I started again with the mess on camera</a></li>
+          <li><a href="/blog">All posts</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="dm-footer-legal">&copy; Copyright 2026 <span>Dwain Browne</span>. All rights reserved.</p>
+  </footer>
+<div class="page-shell"><p><a href="/privacy">Privacy</a> · <button class="db-button" type="button" data-dm-cookie-choices>Cookie choices</button></p></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/site.js"></script>
+<script id="dm-analytics-config" type="application/json">{"providers":{"ga4":"G-SN2LKLC5TK","clarity":"zfniq3jdna"},"page":"/blog/visual-studio-copilot-my-raw-take","paths":["/","/about","/companies","/snapsuite","/leadscore","/affordly","/speaking","/live","/blog","/blog/vibe-coding-engineering-judgment","/blog/lead-scoring-prioritization","/blog/smallest-system-that-proves-the-point","/blog/read-ai-vs-fireflies-vs-otter","/blog/spec-kit-large-projects","/blog/spec-kit-alternative-large-codebase","/blog/github-copilot-cli-first-look","/blog/prove-the-ai-roi","/blog/cloudflare-30k-saas","/blog/secure-vibe-coded-app-cloudflare","/blog/build-second-brain-codebase","/blog/turning-meeting-transcripts-into-action-items","/blog/building-a-business-on-cloudflare","/blog/2026-entrepreneur-ai-coding-stack","/blog/non-u-s-entrepreneurs-can-start","/blog/5-levels-vibe-coding","/blog/vibe-coding-cloudflare-build-meeting-manager","/blog/lead-scoring-for-builders","/blog/cloudflare-for-non-technical-founders","/blog/antigua-caribbean-need-for-ai","/blog/vibe-coding-guide-beginner-pro","/blog/cloudflare-outage-validate-your-data","/blog/how-to-survive-an-aws-outage-with-cloudflare","/blog/how-startup-funding-works","/blog/how-to-automate-your-meeting-notes-from-read-ai-to-notion-part-1","/blog/vibe-coding-production-apps","/blog/200-000-lines-of-code-in-just-30-days-part-1","/blog/how-i-became-an-entrepreneur-my-story","/blog/what-is-the-internet-teach-my-mom","/blog/what-is-a-browser-teach-my-mom","/blog/how-do-i-search-the-internet-teach-my-mom","/blog/what-can-i-do-on-the-internet-teach-my-mom","/blog/what-is-an-email-teach-my-mom","/blog/how-to-access-my-email-teach-my-mom","/blog/why-do-i-have-to-login","/blog/women-leaders-toastmaster-international-contest","/blog/harder-than-you-think-keep-pushing","/blog/fable-5-here-now-beginners-need","/blog/t3-code-first-impressions","/blog/rewriting-my-startup-200-000-lines-of-code-in-30-days-part-2","/blog/cloudflare-tutorial-how-the-internet-actually-works","/blog/cloudflare-tutorial-when-your-app-needs-a-background-job","/blog/cut-your-database-costs-with-cloudflare-kv","/blog/ai-for-business-owners-antigua-seminar","/blog/vibe-coding-limits-killing-workflow","/blog/vibe-coding-live-qa-2026-03-06","/blog/why-cloudflare-in-2025-a-developer-entrepreneur-s-take-not-s","/blog/cloudflare-containers-explained-deploy-your-first-app-in-minutes","/blog/things-will-get-messy","/blog/vibe-coding-cloudflare-building-meeting-manager","/blog/is-cloudflare-the-best-choice-in-2026","/blog/being-an-entrepreneur","/blog/cloudflare-tutorial-how-web-request-flows","/blog/gpt-5-vs-claude-4-dotnet-test","/blog/cloudflare-tutorial-what-is-ssr-vs-spa","/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4","/blog/cloudflare-tutorial-stateful-vs-stateless","/blog/cloudflare-tutorial-storage-vs-cache-kv-r2","/blog/deploying-my-app-to-cloudflare-pages-vibe-coding-pt-2","/blog/cloudflare-workers-d1-copilot-backend","/blog/visual-studio-copilot-my-raw-take","/blog/how-i-m-building-a-real-app-on-cloudflare-in-24-hours-part-1","/blog/behind-the-scenes-of-an-entrepreneur","/community","/vibe-code-to-profit","/connect","/speaking-trade-operations","/speaking-sales","/speaking-ai-operations","/speaking-vibe-code-to-profit","/press-kit","/one-sheet","/lives","/404.html","/consultation/","/privacy","/links","/free-community","/free-course","/solo-entrepreneur","/scaling-entrepreneur","/strategy-call","/weekly-live","/courses","/resources","/resources/start-a-us-company","/resources/build-your-first-app","/resources/first-lead-first-sale","/resources/scale-your-business","/resources/scale-your-app"],"anchors":["primary-menu","author-blurb"],"videos":[]}</script>
+    <script src="/assets/js/analytics.js"></script>
+</body>
+</html>
