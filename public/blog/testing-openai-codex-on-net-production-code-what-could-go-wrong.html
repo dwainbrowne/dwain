@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>OpenAI Codex on Production Code: A .NET Test | Dwain Browne</title>
+    <meta name="description" content="In June 2025 Dwain Browne tested OpenAI Codex on production code: a broken .NET build, eight parallel tasks, a 20% first pass, then zero errors.">
+    <meta property="article:published_time" content="2025-07-16T15:50:00-04:00">
+    <meta property="article:modified_time" content="2026-12-07">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,500,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css?v=20260529-9">
+    <link rel="stylesheet" type="text/css" href="../assets/css/additions.css">
+    <link rel="canonical" href="https://dwain.me/blog/testing-openai-codex-on-net-production-code-what-could-go-wrong">
+    <link rel="icon" type="image/png" href="../assets/images/logo.png">
+    <meta property="og:type" content="article">
+    <meta name="author" content="Dwain Browne">
+    <meta property="og:site_name" content="Dwain Browne">
+    <meta property="og:title" content="OpenAI Codex on Production Code: A .NET Test | Dwain Browne">
+    <meta property="og:description" content="In June 2025 Dwain Browne tested OpenAI Codex on production code: a broken .NET build, eight parallel tasks, a 20% first pass, then zero errors.">
+    <meta property="og:url" content="https://dwain.me/blog/testing-openai-codex-on-net-production-code-what-could-go-wrong">
+    <meta property="og:image" content="https://dwain.me/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dwain Browne, founder and CEO of SnapSuite and LeadScore AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@dwainbrowne">
+    <meta name="twitter:title" content="OpenAI Codex on Production Code: A .NET Test | Dwain Browne">
+    <meta name="twitter:description" content="In June 2025 Dwain Browne tested OpenAI Codex on production code: a broken .NET build, eight parallel tasks, a 20% first pass, then zero errors.">
+    <meta name="twitter:image" content="https://dwain.me/assets/images/og-image.png">
+    <script>
+(function () {
+  try {
+    var ss = window.sessionStorage, ls = window.localStorage, q = new URLSearchParams(location.search);
+    var r = document.referrer || "", external = r && r.indexOf(location.host) < 0;
+    var tags = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "ref", "gclid", "fbclid", "ttclid"].forEach(function (k) {
+      var v = q.get(k); if (v) tags[k] = v.slice(0, 100);
+    });
+    var visit = JSON.stringify({ landing: (location.pathname + location.search).slice(0, 200), referrer: external ? r.slice(0, 300) : "", tags: tags, at: new Date().toISOString() });
+    if (!ss.getItem("dm-visit")) ss.setItem("dm-visit", visit);
+    if (!ls.getItem("dm-first")) ls.setItem("dm-first", visit);
+    var pages = JSON.parse(ss.getItem("dm-pages") || "[]");
+    if (pages[pages.length - 1] !== location.pathname) { pages.push(location.pathname); ss.setItem("dm-pages", JSON.stringify(pages.slice(-15))); }
+  } catch (e) {}
+})();
+</script>
+    <script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), ss = window.sessionStorage;
+    if (q.get("full") === "1") { ss.setItem("dm-full", "1"); return; }
+    if (ss.getItem("dm-full")) return;
+    var ua = navigator.userAgent || "", ref = (document.referrer || "").toLowerCase();
+    if (ref.indexOf(location.host) > -1) return;
+    var phone = /iPhone|iPod|Android.*Mobile|Mobile Safari|musical_ly|BytedanceWebview|Instagram/i.test(ua) || (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600);
+    if (!phone) return;
+    var tag = (q.get("src") || q.get("ref") || q.get("utm_source") || "").toLowerCase();
+    var from = /tiktok|^tt$/.test(tag) || /musical_ly|bytedance|tiktok/i.test(ua) || /tiktok\.com/.test(ref) ? "tiktok"
+      : /instagram|^ig$/.test(tag) || /Instagram/.test(ua) || /instagram\.com/.test(ref) ? "instagram"
+      : /youtube|shorts|^yt$/.test(tag) || /youtube\.com|youtu\.be|android\.youtube/.test(ref) ? "youtube" : "";
+    if (!from) return;
+    ss.setItem("dm-social", from);
+    var home = /^\/(index(\.html)?)?$/.test(location.pathname);
+    if (home && !ss.getItem("dm-routed")) { ss.setItem("dm-routed", "1"); location.replace("/links?src=" + from); return; }
+    document.documentElement.setAttribute("data-dm-social", from);
+  } catch (e) {}
+})();
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://dwain.me/blog/testing-openai-codex-on-net-production-code-what-could-go-wrong#article",
+  "mainEntityOfPage": "https://dwain.me/blog/testing-openai-codex-on-net-production-code-what-could-go-wrong",
+  "headline": "I pointed OpenAI Codex at a broken production .NET build, and it took two rounds to reach zero errors.",
+  "description": "In June 2025 Dwain Browne tested OpenAI Codex on production code: a broken .NET build, eight parallel tasks, a 20% first pass, then zero errors.",
+  "image": "https://dwain.me/assets/images/og-image.png",
+  "datePublished": "2025-07-16T15:50:00-04:00",
+  "dateModified": "2026-12-07",
+  "articleSection": "AI developer",
+  "keywords": "AI",
+  "inLanguage": "en-CA",
+  "author": {
+    "@type": "Person",
+    "@id": "https://dwain.me/#person",
+    "name": "Dwain Browne",
+    "url": "https://dwain.me/about"
+  },
+  "publisher": {
+    "@id": "https://dwain.me/#person"
+  },
+  "isPartOf": {
+    "@id": "https://dwain.me/#website"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "Testing OpenAI Codex on .NET Production Code",
+    "description": "In June 2025 Dwain Browne tested OpenAI Codex on production code: a broken .NET build, eight parallel tasks, a 20% first pass, then zero errors.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/x2YqdrvJ6wo/hqdefault.jpg",
+    "uploadDate": "2025-07-16T15:50:00-04:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/x2YqdrvJ6wo",
+    "contentUrl": "https://www.youtube.com/watch?v=x2YqdrvJ6wo"
+  }
+}
+    </script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body class="site-page" data-clarity-mask="True">
+  <nav class="page-nav dm-header" aria-label="Primary navigation">
+    <a class="brand-link" href="/"><img src="../assets/images/logo.png" alt="">Dwain Browne</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="screen-reader-text">Menu</span>
+    </button>
+    <div class="page-nav-links" id="primary-menu">
+      <a href="/about">About</a>
+      <a href="/companies">Companies</a>
+      <a href="../consultation/">Consult</a>
+      <a href="/community">Community</a>
+      <a href="/courses">Courses</a>
+      <a href="/resources">Resources</a>
+      <a href="/speaking">Speaking</a>
+      <a href="/live">Videos</a>
+      <a href="/blog">Blog</a>
+      <a href="/connect">Connect</a>
+      <a class="dm-menu-cta" href="/connect#contact">Get in touch</a>
+    </div>
+    <a class="db-button primary dm-header-cta" href="/connect#contact">Get in touch</a>
+  </nav>
+
+  <main class="page-shell article-layout">
+    <article class="article-body">
+      <p class="article-meta">AI developer &middot; <time datetime="2025-07-16">July 16, 2025</time></p>
+      <h1>I pointed OpenAI Codex at a broken production .NET build, and it took two rounds to reach zero errors.</h1>
+      <p>In June 2025, about 15 days after OpenAI released its cloud <a href="https://developers.openai.com/codex/cloud">Codex</a> agent, I tested it on real production code. I&#x27;ve been programming for about 20 years, mostly in C# and <a href="https://dotnet.microsoft.com/">.NET</a>. Most of the tests I&#x27;d seen used demo projects that would never ship. I wanted to know what it does with code that has customers behind it.</p>
+      <h2>The business case</h2>
+      <p>Mechanical fixes eat developer hours that could go into the product. That&#x27;s the promise of agents like Codex: hand off the busy work, then review it like a pull request from a teammate.</p>
+      <p>The only honest way to judge that promise is on work you&#x27;d actually pay someone to do. So I ran it on a separate branch of a live application. My main branch kept moving. Nothing reached customers without my review.</p>
+      <h2>Before Codex</h2>
+      <p>In my previous video I&#x27;d tried the same job with <a href="https://github.com/features/copilot">GitHub Copilot</a> chat inside <a href="https://visualstudio.microsoft.com/">Visual Studio</a>. The build had about 108 errors after a dependency-injection change. Copilot would gather references, fix a file or two, then stop and ask whether to continue.</p>
+      <p>It kept hitting a &quot;max token prompt exceeded&quot; error on <a href="https://platform.openai.com/docs/models/gpt-4.1">GPT-4.1</a>. Each time I said continue, it seemed to start over and re-read the files, which I believed was chewing up my credits. The count drifted between 108 and 109. I was on <a href="https://github.com/pricing">GitHub Pro</a>, and as far as I knew then, there was no way to add more.</p>
+      <p>Switching to <a href="https://www.anthropic.com/claude">Claude</a> was much slower, but it ran more local tools to work things out instead of sending everything to the model. I liked that. It still didn&#x27;t finish the job. You can <a href="https://www.youtube.com/watch?v=KbwLBjRDeOU">watch the Copilot attempt on YouTube</a>.</p>
+      <h2>The job I gave it</h2>
+      <p>The application is a legacy C# API. I&#x27;d moved the main <a href="https://github.com/DapperLib/Dapper">Dapper</a> database connection from a global object to <a href="https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection">dependency injection</a>. That broke every reference that relied on it. Each one needed an extra parameter. The fix isn&#x27;t complex, but there were 107 build errors.</p>
+      <p>I connected Codex to the repository on <a href="https://github.com/">GitHub</a>, then chose how much internet access it gets. Codex warns that turning it on exposes your environment to risks like prompt injection, data exfiltration and leaked secrets. I locked it to an allow-list of domains. On production code, that limit matters. <a href="https://developers.openai.com/codex/cloud/internet-access">OpenAI&#x27;s internet access docs</a> explain the options.</p>
+      <p>My first prompt was vague, and it started three containers on the wrong branch. I couldn&#x27;t find a way to stop a task. Archiving moved it out of the list, but it kept working. I couldn&#x27;t attach a screenshot of the errors either, so I had <a href="https://chatgpt.com/">ChatGPT</a> turn the screenshot into text and pasted that in.</p>
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0;border-radius:12px"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0" src="https://www.youtube-nocookie.com/embed/x2YqdrvJ6wo" title="Testing OpenAI Codex on .NET Production Code" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p><strong>Jump to</strong></p>
+      <ul>
+      <li><a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo&amp;t=0s">0:00 Introduction to OpenAI Codex</a></li>
+      <li><a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo&amp;t=23s">0:23 Setting Up the Test Environment</a></li>
+      <li><a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo&amp;t=171s">2:51 Connecting Codex to GitHub</a></li>
+      <li><a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo&amp;t=256s">4:16 Initial Impressions and Challenges</a></li>
+      <li><a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo&amp;t=473s">7:53 Merging and Testing Code Changes</a></li>
+      <li><a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo&amp;t=674s">11:14 Final Thoughts and Recommendations</a></li>
+      <li><a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo&amp;t=964s">16:04 Conclusion</a></li>
+      </ul>
+      <p>The full video runs about 16 minutes on my channel: <a href="https://www.youtube.com/watch?v=x2YqdrvJ6wo">Testing OpenAI Codex on .NET Production Code, on YouTube</a>.</p>
+      <h2>Eight tasks at once</h2>
+      <p>I started in a planning mode, where the agent doesn&#x27;t edit any code yet. Codex looked for an <a href="https://agents.md/">AGENTS.md</a> instructions file first. I didn&#x27;t have one, so it combed through the code on its own. It worked for five minutes and change. Its plan was pretty much how I would have approached it.</p>
+      <p>Then it split the fix into smaller tasks and ran eight at once. In theory, that&#x27;s eight people working on the same problem in parallel.</p>
+      <h2>Merging the pull requests</h2>
+      <p>Each finished task shows a diff of only the changed lines. One reported that its tests failed because the <code>dotnet</code> command wasn&#x27;t found in its environment. I created a pull request from the task, which links back to the task summary, then merged it and built locally. The errors went from 107 to 105.</p>
+      <p>I merged five branches this way, with a few merge conflicts along the way. The next build showed between 81 and 88 errors. Call it a 20% improvement on the first round. That isn&#x27;t terrible for a first pass.</p>
+      <p>For the second round I copied a sample of build errors from each section of the code and told it to fix them. Then I stepped away. When I came back to the codebase later, it had worked through every change. The errors went from about 105 to zero.</p>
+      <h2>Where it fits</h2>
+      <p>It was early days, and some things confused me. The task list couldn&#x27;t be filtered by project. With several projects, every task sat in one list, newest first, so tracking open pull requests at scale was hard. I did like choosing which branch it works from. A &quot;versions&quot; option appeared later, and I couldn&#x27;t tell what the different versions would give me, so I stuck with one.</p>
+      <p>After recording I used it several more times, with mixed results. OpenAI says its own engineers use it internally. It earned its place for me on three kinds of work:</p>
+      <ol>
+        <li>Paper cuts: change an icon, refactor a method, clean up code, add comments.</li>
+        <li>Independent to-do items, each on its own branch, running in parallel.</li>
+        <li>Related changes kept on one branch, so merges stay simple.</li>
+      </ol>
+      <p>Big refactors just failed. At the time it wasn&#x27;t tuned for .NET and couldn&#x27;t run my tests. Later, with internet access, I watched it download and install .NET, build the project, run tests and fix its own build errors.</p>
+      <h2>Use it for paper cuts</h2>
+      <p>My verdict in 2025 was simple. Codex was interesting, it had potential, and I&#x27;d use it from time to time. It wouldn&#x27;t be my main tool. Give it small, well-scoped work on separate branches and review every pull request. I compared more AI coding tools in my <a href="https://dwain.me/blog/github-copilot-cli-first-look">GitHub Copilot CLI first look</a> and <a href="https://dwain.me/blog/2026-entrepreneur-ai-coding-stack">the AI coding stack I use in 2026</a>. I test tools like this on real code every week, so <a href="https://dwain.me/weekly-live?src=blog">join the weekly live</a> and bring the job you want to hand off.</p>
+      <section id="author-blurb">
+        <h2>About Dwain</h2>
+        <div class="dm-f-teacher">
+          <img src="../assets/images/profile/dwain-headshot.jpg" alt="Dwain Browne" width="96" height="96" loading="lazy">
+          <div>
+            <p>I'm Dwain Browne, Founder of LeadScore AI and SnapSuite. I'm a Toronto-based software architect with 25+ years across software, sales, operations and entrepreneurship. SnapSuite helps contractors and trades teams get paid faster, and LeadScore AI shows you which leads deserve your next call. I also run Vibe Code to Profit, a community helping people build software with AI.</p>
+            <p><a href="https://www.youtube.com/@dwainbrowne">YouTube</a> &middot; <a href="https://www.linkedin.com/in/dwainbrowne">LinkedIn</a> &middot; <a href="https://calendly.com/snapsuite/60min">Book a call</a></p>
+          </div>
+        </div>
+      </section>
+
+    </article>
+    <aside class="article-sidebar">
+      <h2>More from Dwain</h2>
+      <a href="https://dwain.me/weekly-live?src=blog">Join the weekly live</a>
+      <a href="/live">Watch live builds</a>
+      <a href="/community">Join Vibe Code to Profit</a>
+    </aside>
+  </main>
+
+  <footer class="page-shell page-footer dm-footer">
+    <div class="dm-footer-top">
+      <div class="dm-footer-about">
+        <a class="dm-footer-brand" href="/"><img src="/assets/images/logo.png" alt="">Dwain Browne</a>
+        <p>Founder and CEO of SnapSuite and LeadScore AI. Toronto, Canada.</p>
+      </div>
+      <div class="dm-footer-social" role="group" aria-label="Social media">
+        <a href="https://www.youtube.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainbrowne)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainbrowne</span></span></a>
+        <a href="https://www.youtube.com/@dwainunfinished" target="_blank" rel="noopener" aria-label="Dwain on YouTube (@dwainunfinished)"><img width="24" height="24" src="/assets/images/youtube.png" alt=""><span class="dm-footer-social-label">YouTube <span>@dwainunfinished</span></span></a>
+        <a href="https://www.tiktok.com/@dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwainbrowne)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwainbrowne</span></span></a>
+        <a href="https://www.tiktok.com/@dwain.me" target="_blank" rel="noopener" aria-label="Dwain on TikTok (@dwain.me)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1d1917"/><path fill="#fff" transform="translate(5.4 5.4) scale(0.55)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="dm-footer-social-label">TikTok <span>@dwain.me</span></span></a>
+        <a href="https://instagram.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on Instagram (@dwainbrowne)"><img width="24" height="24" src="/assets/images/instagram.png" alt=""><span class="dm-footer-social-label">Instagram <span>@dwainbrowne</span></span></a>
+        <a href="https://twitter.com/dwainbrowne" target="_blank" rel="noopener" aria-label="Dwain on X (@dwainbrowne)"><img width="24" height="24" src="/assets/images/twitter.png" alt=""><span class="dm-footer-social-label">X <span>@dwainbrowne</span></span></a>
+        <a href="https://www.linkedin.com/in/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on LinkedIn (@dwainbrowne)"><img width="24" height="24" src="/assets/images/linkedIn.png" alt=""><span class="dm-footer-social-label">LinkedIn <span>@dwainbrowne</span></span></a>
+        <a href="https://www.pinterest.ca/dwainbrowne/" target="_blank" rel="noopener" aria-label="Dwain on Pinterest (@dwainbrowne)"><img width="24" height="24" src="/assets/images/pinterest.png" alt=""><span class="dm-footer-social-label">Pinterest <span>@dwainbrowne</span></span></a>
+      </div>
+    </div>
+    <nav class="dm-footer-cols" aria-label="Footer">
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Explore</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/live">Videos</a></li>
+          <li><a href="/speaking">Speaking</a></li>
+          <li><a href="/press-kit">Press Kit</a></li>
+          <li><a href="/one-sheet">One Sheet</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Companies</p>
+        <ul>
+          <li><a href="/companies">All companies</a></li>
+          <li><a href="/snapsuite">SnapSuite</a></li>
+          <li><a href="/leadscore">LeadScore</a></li>
+          <li><a href="/affordly">Affordly</a></li>
+          <li><a href="/vibe-code-to-profit">VibeCode 2 Profit</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Learn</p>
+        <ul>
+          <li><a href="/resources">Resources</a></li>
+          <li><a href="/courses">Courses</a></li>
+          <li><a href="/links">Start an AI business</a></li>
+          <li><a href="/free-course">Free course</a></li>
+          <li><a href="/free-community">Free community</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/weekly-live">Weekly live</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group">
+        <p class="dm-footer-heading">Work with Dwain</p>
+        <ul>
+          <li><a href="/consultation/">Consult</a></li>
+          <li><a href="/strategy-call">Strategy call</a></li>
+          <li><a href="/connect">Connect</a></li>
+        </ul>
+      </div>
+      <div class="dm-footer-group dm-footer-group-wide">
+        <p class="dm-footer-heading">Blog</p>
+        <ul>
+          <li><a href="/blog/testing-openai-codex-on-net-production-code-what-could-go-wrong">I pointed OpenAI Codex at a broken production .NET build, and it took two rounds to reach zero errors</a></li>
+          <li><a href="/blog/visual-studio-copilot-my-raw-take">Copilot in full Visual Studio finally earned a place in my C# backend work in June 2025</a></li>
+          <li><a href="/blog/cloudflare-workers-d1-copilot-backend">I built my parking app&#x27;s backend on Cloudflare Workers and D1 by giving Copilot a rulebook first</a></li>
+          <li><a href="/blog/deploying-my-app-to-cloudflare-pages-vibe-coding-pt-2">My first Cloudflare deploy of an AI-built app failed twice, and both fixes took minutes</a></li>
+          <li><a href="/blog/how-i-m-building-a-real-app-on-cloudflare-in-24-hours-part-1">I plan the whole app in ChatGPT before I let AI write any code</a></li>
+          <li><a href="/blog">All posts</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="dm-footer-legal">&copy; Copyright 2026 <span>Dwain Browne</span>. All rights reserved.</p>
+  </footer>
+<div class="page-shell"><p><a href="/privacy">Privacy</a> · <button class="db-button" type="button" data-dm-cookie-choices>Cookie choices</button></p></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/site.js"></script>
+<script id="dm-analytics-config" type="application/json">{"providers":{"ga4":"G-SN2LKLC5TK","clarity":"zfniq3jdna"},"page":"/blog/testing-openai-codex-on-net-production-code-what-could-go-wrong","paths":["/","/about","/companies","/snapsuite","/leadscore","/affordly","/speaking","/live","/blog","/blog/vibe-coding-engineering-judgment","/blog/lead-scoring-prioritization","/blog/smallest-system-that-proves-the-point","/blog/read-ai-vs-fireflies-vs-otter","/blog/spec-kit-large-projects","/blog/spec-kit-alternative-large-codebase","/blog/github-copilot-cli-first-look","/blog/prove-the-ai-roi","/blog/cloudflare-30k-saas","/blog/secure-vibe-coded-app-cloudflare","/blog/build-second-brain-codebase","/blog/turning-meeting-transcripts-into-action-items","/blog/building-a-business-on-cloudflare","/blog/2026-entrepreneur-ai-coding-stack","/blog/non-u-s-entrepreneurs-can-start","/blog/5-levels-vibe-coding","/blog/vibe-coding-cloudflare-build-meeting-manager","/blog/lead-scoring-for-builders","/blog/cloudflare-for-non-technical-founders","/blog/antigua-caribbean-need-for-ai","/blog/vibe-coding-guide-beginner-pro","/blog/cloudflare-outage-validate-your-data","/blog/how-to-survive-an-aws-outage-with-cloudflare","/blog/how-startup-funding-works","/blog/how-to-automate-your-meeting-notes-from-read-ai-to-notion-part-1","/blog/vibe-coding-production-apps","/blog/200-000-lines-of-code-in-just-30-days-part-1","/blog/how-i-became-an-entrepreneur-my-story","/blog/what-is-the-internet-teach-my-mom","/blog/what-is-a-browser-teach-my-mom","/blog/how-do-i-search-the-internet-teach-my-mom","/blog/what-can-i-do-on-the-internet-teach-my-mom","/blog/what-is-an-email-teach-my-mom","/blog/how-to-access-my-email-teach-my-mom","/blog/why-do-i-have-to-login","/blog/women-leaders-toastmaster-international-contest","/blog/harder-than-you-think-keep-pushing","/blog/fable-5-here-now-beginners-need","/blog/t3-code-first-impressions","/blog/rewriting-my-startup-200-000-lines-of-code-in-30-days-part-2","/blog/cloudflare-tutorial-how-the-internet-actually-works","/blog/cloudflare-tutorial-when-your-app-needs-a-background-job","/blog/cut-your-database-costs-with-cloudflare-kv","/blog/ai-for-business-owners-antigua-seminar","/blog/vibe-coding-limits-killing-workflow","/blog/vibe-coding-live-qa-2026-03-06","/blog/why-cloudflare-in-2025-a-developer-entrepreneur-s-take-not-s","/blog/cloudflare-containers-explained-deploy-your-first-app-in-minutes","/blog/things-will-get-messy","/blog/vibe-coding-cloudflare-building-meeting-manager","/blog/is-cloudflare-the-best-choice-in-2026","/blog/being-an-entrepreneur","/blog/cloudflare-tutorial-how-web-request-flows","/blog/gpt-5-vs-claude-4-dotnet-test","/blog/cloudflare-tutorial-what-is-ssr-vs-spa","/blog/cloudflare-tutorial-d1-sql-no-sql-databases-vibe-coding-foundations-101-part-4","/blog/cloudflare-tutorial-stateful-vs-stateless","/blog/cloudflare-tutorial-storage-vs-cache-kv-r2","/blog/deploying-my-app-to-cloudflare-pages-vibe-coding-pt-2","/blog/cloudflare-workers-d1-copilot-backend","/blog/visual-studio-copilot-my-raw-take","/blog/testing-openai-codex-on-net-production-code-what-could-go-wrong","/blog/how-i-m-building-a-real-app-on-cloudflare-in-24-hours-part-1","/blog/behind-the-scenes-of-an-entrepreneur","/community","/vibe-code-to-profit","/connect","/speaking-trade-operations","/speaking-sales","/speaking-ai-operations","/speaking-vibe-code-to-profit","/press-kit","/one-sheet","/lives","/404.html","/consultation/","/privacy","/links","/free-community","/free-course","/solo-entrepreneur","/scaling-entrepreneur","/strategy-call","/weekly-live","/courses","/resources","/resources/start-a-us-company","/resources/build-your-first-app","/resources/first-lead-first-sale","/resources/scale-your-business","/resources/scale-your-app"],"anchors":["primary-menu","author-blurb"],"videos":[]}</script>
+    <script src="/assets/js/analytics.js"></script>
+</body>
+</html>
